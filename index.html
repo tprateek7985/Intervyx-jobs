@@ -2,20 +2,30 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Internships and fresher jobs | Intervyx</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
-/* Change --brand to your Intervyx colour */
-:root{--brand:#1d4ed8;--bg:#f7f9fc;--ink:#14213d;--mute:#56627a;--line:#d5dcea;--link:var(--brand);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#101a30;--ink:#eef2fb;--mute:#a7b3ca;--line:#2c3a5a;--link:#8fb4ff}}
-body{margin:0 auto;max-width:720px;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-select{padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 150px}
+:root{--ink:#fff;--mute:#b4c0d8;--line:#ffffff1f;--card:#ffffff0f;--blue:#1b6ac9;--orange:#ffab73;color-scheme:dark}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0a2a55,#0d1c3f 60%,#2a2130) fixed;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#0a1130}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.3rem}
+.brand img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+h1{margin:0 0 16px;line-height:1.25}
+input,select{box-sizing:border-box;padding:12px;font:inherit;color:var(--ink);background:#132447;border:1px solid var(--line);border-radius:12px}
+input{width:100%}select{flex:1 1 150px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-header{border-top:6px solid var(--brand);padding-top:8px}
-input{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
-ul{list-style:none;padding:0}li{padding:14px 0;border-bottom:1px solid var(--line)}
-a{color:var(--link)}small{display:block;color:var(--mute)}
-.top a{display:inline-block;margin:0 14px 8px 0}
+ul{list-style:none;padding:0;display:grid;gap:10px}
+li{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+a{color:var(--orange)}li a{color:var(--ink);font-weight:600}
+small{display:block;color:var(--mute)}
+.btn{background:var(--blue);color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:600}
+.top a{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff;text-decoration:none}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange)}
 </style></head><body>
-<header><h1>Internships and fresher jobs in India</h1></header>
+<nav><span class="brand"><img src="logo.png" alt="">Intervyx</span><a class="btn" href="https://intervyx-ai.vercel.app/dashboard">Back to dashboard</a></nav>
+<main>
+<h1>Internships and fresher jobs in India</h1>
 <input id="q" type="search" aria-label="Search jobs" placeholder="Search by role, company or city">
 <div class="filters">
 <select id="category" aria-label="Category"><option value="">All categories</option></select>
@@ -29,6 +39,7 @@ a{color:var(--link)}small{display:block;color:var(--mute)}
 <a href="https://www.tcs.com/careers">TCS</a><a href="https://www.infosys.com/careers">Infosys</a><a href="https://www.hcltech.com/careers">HCLTech</a><a href="https://careers.cognizant.com">Cognizant</a><a href="https://www.accenture.com/in-en/careers">Accenture</a><a href="https://www.amazon.jobs">Amazon</a><a href="https://www.google.com/about/careers/applications">Google</a><a href="https://careers.microsoft.com">Microsoft</a><a href="https://careers.oracle.com">Oracle</a>
 </p>
 <p><small>Never pay anyone for a job or interview.</small></p>
+</main>
 <script>
 let jobs=[];const $=id=>document.getElementById(id),keys=["category","city","level"];
 function show(){
