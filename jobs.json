@@ -1,89 +1,248 @@
 {
- "updated": "2026-12-29T11:11:44.217847+00:00",
+ "updated": "2026-12-29T11:26:12.702406+00:00",
  "jobs": [
   {
    "company": "Rubrik",
    "title": "Product Management Intern",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283"
+   "url": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
+   "level": "Intern or fresher",
+   "category": "Product",
+   "city": "Bengaluru"
   },
   {
    "company": "Rubrik",
    "title": "Software Engineer (CPD) - Winter Intern",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537"
+   "url": "https://www.rubrik.com/company/careers/departments/job.8166537?gh_jid=8166537",
+   "level": "Intern or fresher",
+   "category": "Software",
+   "city": "Bengaluru"
   },
   {
    "company": "Paytm",
    "title": "Intern - Business Growth(Broking) - Paytm Money",
    "location": "Mumbai, Maharashtra",
-   "url": "https://jobs.lever.co/paytm/e3c540e6-83f6-442e-a8ad-4943d0e49aba"
+   "url": "https://jobs.lever.co/paytm/e3c540e6-83f6-442e-a8ad-4943d0e49aba",
+   "level": "Intern or fresher",
+   "category": "Business",
+   "city": "Mumbai"
   },
   {
    "company": "Paytm",
    "title": "Intern - Talent Acquisition",
    "location": "Gurugram, Haryana",
-   "url": "https://jobs.lever.co/paytm/426a6834-1397-4e65-94af-69874c790805"
+   "url": "https://jobs.lever.co/paytm/426a6834-1397-4e65-94af-69874c790805",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Delhi NCR"
   },
   {
    "company": "Paytm",
    "title": "Intern - Talent Acquisition - Remote (Malayalam/ Tamil/ Kannada/ Telugu - fluent)",
    "location": "Bengaluru, Karnataka",
-   "url": "https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02"
+   "url": "https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Bengaluru"
   },
   {
    "company": "Paytm",
    "title": "Talent Acquisition Intern",
    "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/6d7551f7-34c3-46a2-a4e4-18b29f15338c"
+   "url": "https://jobs.lever.co/paytm/6d7551f7-34c3-46a2-a4e4-18b29f15338c",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Delhi NCR"
   },
   {
    "company": "Paytm",
    "title": "Talent Acquisition Intern",
    "location": "Gurugram, Haryana",
-   "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447"
+   "url": "https://jobs.lever.co/paytm/7da888f0-9a71-4941-a0c9-db906eb89447",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Delhi NCR"
   },
   {
    "company": "Paytm",
    "title": "Talent Acquisition Intern - Bangalore",
    "location": "Bangalore, Karnataka",
-   "url": "https://jobs.lever.co/paytm/88e8b698-8f03-4e09-9581-168f831fb3af"
+   "url": "https://jobs.lever.co/paytm/88e8b698-8f03-4e09-9581-168f831fb3af",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Bengaluru"
   },
   {
    "company": "Paytm",
    "title": "Talent Acquisition Intern - IT Recruitment",
    "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/95eadc2b-27bf-40fe-b6e6-93aaeadd08f7"
+   "url": "https://jobs.lever.co/paytm/95eadc2b-27bf-40fe-b6e6-93aaeadd08f7",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Delhi NCR"
   },
   {
    "company": "Paytm",
    "title": "Talent Acquisition Intern - Noida",
    "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/36f0fe45-a771-4f97-aac1-0a9ca1d73f18"
+   "url": "https://jobs.lever.co/paytm/36f0fe45-a771-4f97-aac1-0a9ca1d73f18",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Delhi NCR"
   },
   {
    "company": "Paytm",
    "title": "Talent Acquisition Intern- Product  hiring",
    "location": "Noida, Uttar Pradesh",
-   "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1"
+   "url": "https://jobs.lever.co/paytm/088a2cf3-101d-4ce8-91a7-880551d9cfd1",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Delhi NCR"
   },
   {
    "company": "Zeta",
    "title": "Intern - People Partner",
    "location": "Bangalore - DD",
-   "url": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2"
+   "url": "https://jobs.lever.co/zeta/331526ff-cb2d-4b93-a812-ff37ebb7edc2",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Bengaluru"
   },
   {
    "company": "FamPay",
    "title": "People Operations Intern",
    "location": "Bengaluru",
-   "url": "https://jobs.lever.co/fampay/213870db-ddfd-4519-9a57-54691d89cca5"
+   "url": "https://jobs.lever.co/fampay/213870db-ddfd-4519-9a57-54691d89cca5",
+   "level": "Intern or fresher",
+   "category": "HR",
+   "city": "Bengaluru"
   },
   {
    "company": "Sarvam AI",
    "title": "Customer Experience Intern",
    "location": "Bengaluru",
-   "url": "https://jobs.ashbyhq.com/sarvam/9b015b98-4dc8-4e28-9ea8-15152157a87e"
+   "url": "https://jobs.ashbyhq.com/sarvam/9b015b98-4dc8-4e28-9ea8-15152157a87e",
+   "level": "Intern or fresher",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Razorpay",
+   "title": "Associate, Performance Marketing",
+   "location": "Bengaluru",
+   "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759101005",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Zscaler",
+   "title": "Customer Support Associate I",
+   "location": "Bangalore, IND; Mohali, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5263575007",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Paytm",
+   "title": "Associate - Motor Insurance",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/20d54134-b6e5-4816-8da9-42e3a3ed8f57",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Paytm",
+   "title": "Associate - User Growth (Field Marketing)",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/df935f72-9721-414e-9a3b-e20a679fef07",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Paytm",
+   "title": "CST - Associate - Bill Payments CST",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/271d28ce-e61c-4216-b7d4-adddd79eefa6",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Paytm",
+   "title": "CST - Associate - Email CST",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/715e52dd-0a51-4ff7-be68-855112e56b99",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Paytm",
+   "title": "CST - Associate - Social CST",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/84ffd393-c82b-484c-9a88-9f9ddef1b720",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Paytm",
+   "title": "Customer Support Associate",
+   "location": "Mumbai, Maharashtra",
+   "url": "https://jobs.lever.co/paytm/cca996fb-c2b7-46a7-8280-c793670aa81f",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Mumbai"
+  },
+  {
+   "company": "Paytm",
+   "title": "Customer Support Associate- Paytm Money",
+   "location": "Mumbai, Maharashtra",
+   "url": "https://jobs.lever.co/paytm/7da6d28a-6f4b-4d70-975b-5e358f1b3af0",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Mumbai"
+  },
+  {
+   "company": "Paytm",
+   "title": "Sales/Services Associate - Health Insurance",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/021ee805-1a37-48a6-9a01-3e129ae03c3a",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Paytm",
+   "title": "Service Operation - Associate",
+   "location": "Noida, Uttar Pradesh",
+   "url": "https://jobs.lever.co/paytm/21b116ee-3e3b-4abe-a104-31f2a456ca4d",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Paytm",
+   "title": "Tele caller - Associate",
+   "location": "Mumbai, Maharashtra",
+   "url": "https://jobs.lever.co/paytm/552ba2c8-ffb8-4342-8d8c-ca1903800a68",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Mumbai"
+  },
+  {
+   "company": "FamPay",
+   "title": "People Operations Associate",
+   "location": "Bengaluru",
+   "url": "https://jobs.lever.co/fampay/a7e3ad38-e09a-4d2a-8b6f-83d74a6c122c",
+   "level": "Early career",
+   "category": "HR",
+   "city": "Bengaluru"
   }
  ]
 }
