@@ -3,16 +3,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Internships and fresher jobs | Intervyx</title>
 <style>
-:root{--bg:#f7f9fc;--ink:#14213d;--mute:#56627a;--line:#d5dcea;--link:#1d4ed8;color-scheme:light dark}
+/* Change --brand to your Intervyx colour */
+:root{--brand:#1d4ed8;--bg:#f7f9fc;--ink:#14213d;--mute:#56627a;--line:#d5dcea;--link:var(--brand);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#101a30;--ink:#eef2fb;--mute:#a7b3ca;--line:#2c3a5a;--link:#8fb4ff}}
 body{margin:0 auto;max-width:720px;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+select{padding:10px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);flex:1 1 150px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+header{border-top:6px solid var(--brand);padding-top:8px}
 input{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
 ul{list-style:none;padding:0}li{padding:14px 0;border-bottom:1px solid var(--line)}
 a{color:var(--link)}small{display:block;color:var(--mute)}
 .top a{display:inline-block;margin:0 14px 8px 0}
 </style></head><body>
-<h1>Internships and fresher jobs in India</h1>
+<header><h1>Internships and fresher jobs in India</h1></header>
 <input id="q" type="search" aria-label="Search jobs" placeholder="Search by role, company or city">
+<div class="filters">
+<select id="category" aria-label="Category"><option value="">All categories</option></select>
+<select id="city" aria-label="City"><option value="">All cities</option></select>
+<select id="level" aria-label="Level"><option value="">All levels</option></select>
+</div>
 <p id="status">Loading jobs…</p>
 <ul id="list"></ul>
 <h2>Top IT companies: apply on their official sites</h2>
@@ -21,17 +30,17 @@ a{color:var(--link)}small{display:block;color:var(--mute)}
 </p>
 <p><small>Never pay anyone for a job or interview.</small></p>
 <script>
-let jobs=[];const $=id=>document.getElementById(id);
+let jobs=[];const $=id=>document.getElementById(id),keys=["category","city","level"];
 function show(){
   const q=$("q").value.toLowerCase();
-  const found=jobs.filter(j=>(j.title+j.company+j.location).toLowerCase().includes(q));
+  const found=jobs.filter(j=>(j.title+j.company+j.location).toLowerCase().includes(q)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
   $("list").replaceChildren(...found.map(j=>{
     const li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("small");
     a.textContent=j.title;if(j.url.startsWith("https://"))a.href=j.url;a.target="_blank";a.rel="noopener";
-    s.textContent=j.company+", "+j.location;li.append(a,s);return li;}));
+    s.textContent=[j.company,j.location,j.category,j.level].filter(Boolean).join(", ");li.append(a,s);return li;}));
   $("status").textContent=found.length?found.length+" openings":"No openings match. Try another search or check the company sites below.";
 }
-fetch("jobs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{jobs=d.jobs;show()})
+fetch("jobs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{jobs=d.jobs;keys.forEach(k=>[...new Set(jobs.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v))));show()})
 .catch(()=>$("status").textContent="Jobs could not load. Please refresh later.");
-$("q").addEventListener("input",show);
+["q",...keys].forEach(id=>$(id).addEventListener("input",show));
 </script></body></html>
