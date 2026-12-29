@@ -12,17 +12,31 @@ SOURCES = [
     ("CRED", "lever", "cred"),
     ("Paytm", "lever", "paytm"),
     ("Atlan", "ashby", "atlan"),
+    ("Netskope", "greenhouse", "netskope"),
+    ("HighRadius", "greenhouse", "highradius"),
+    ("Twilio", "greenhouse", "twilio"),
+    ("Pure Storage", "greenhouse", "purestorage"),
+    ("Zeta", "lever", "zeta"),
+    ("Mindtickle", "lever", "mindtickle"),
+    ("FamPay", "lever", "fampay"),
+    ("Sarvam AI", "ashby", "sarvam"),
+    ("Swiggy", "smartrecruiters", "Swiggy"),
+    ("Freshworks", "smartrecruiters", "Freshworks"),
 ]
 URLS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
+    "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{}/postings?limit=100&country=in",
 }
 INDIA = re.compile(r"\b(india|bengaluru|bangalore|hyderabad|pune|mumbai|delhi|gurgaon|gurugram|noida|chennai|kolkata)\b", re.I)
 FRESHER = re.compile(r"\b(intern|internship|fresher|trainee|graduate|apprentice|entry[- ]level|campus)\b", re.I)
 SENIOR = re.compile(r"\b(senior|sr|lead|manager|principal|staff|director|head)\b", re.I)
 
-def parse(kind, data):
+def parse(kind, data, slug=""):
+    if kind == "smartrecruiters":
+        return [(j["name"], (j.get("location") or {}).get("city", "") + ", India",
+                 f"https://jobs.smartrecruiters.com/{slug}/{j['id']}") for j in data["content"]]
     if kind == "greenhouse":
         return [(j["title"], (j.get("location") or {}).get("name", ""), j["absolute_url"]) for j in data["jobs"]]
     if kind == "lever":
@@ -31,6 +45,26 @@ def parse(kind, data):
 
 def wanted(title, location):
     return bool(INDIA.search(location or "") and FRESHER.search(title) and not SENIOR.search(title))
+
+def load(kind, slug):
+    rows, offset = [], 0
+    while True:
+        url = URLS[kind].format(slug)
+        if kind == "smartrecruiters":
+            url += f"&offset={offset}"
+        req = urllib.request.Request(url, headers={"User-Agent": "IntervyxJobs/1.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+        rows += parse(kind, data, slug)
+        offset += 100
+        if kind != "smartrecruiters" or offset >= data.get("totalFound", 0):
+            return rows
+
+def unique(jobs):
+    seen = {}
+    for j in jobs:
+        seen.setdefault((j["company"], j["title"].strip().lower(), j["location"].strip().lower()), j)
+    return list(seen.values())
 
 def main():
     try:
@@ -41,9 +75,7 @@ def main():
     jobs, failed = [], []
     for company, kind, slug in SOURCES:
         try:
-            req = urllib.request.Request(URLS[kind].format(slug), headers={"User-Agent": "IntervyxJobs/1.0"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                rows = parse(kind, json.load(r))
+            rows = load(kind, slug)
             jobs += [{"company": company, "title": t, "location": l, "url": u} for t, l, u in rows if wanted(t, l)]
         except Exception as e:
             print(f"FAILED {company}: {e}")
@@ -51,6 +83,7 @@ def main():
             jobs += [j for j in old if j["company"] == company]  # keep last good data
     if len(failed) == len(SOURCES):
         raise SystemExit("All feeds failed; jobs.json left unchanged")
+    jobs = unique(jobs)
     with open("jobs.json", "w", encoding="utf-8") as f:
         json.dump({"updated": datetime.now(timezone.utc).isoformat(), "jobs": jobs}, f, indent=1)
     print(len(jobs), "jobs saved")
