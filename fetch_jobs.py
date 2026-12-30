@@ -1,5 +1,5 @@
 """Fetch India intern/fresher jobs from public job feeds into jobs.json."""
-import json, os, re, urllib.error, urllib.parse, urllib.request
+import html, json, os, re, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 SOURCES = [
@@ -38,7 +38,7 @@ SOURCES = [
     ("Western Digital", "smartrecruiters", "WesternDigital"),
 ]
 URLS = {
-    "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
+    "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true",
     "lever": "https://api.lever.co/v0/postings/{}?mode=json",
     "ashby": "https://api.ashbyhq.com/posting-api/job-board/{}",
     "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{}/postings?limit=100&country=in",
@@ -58,11 +58,47 @@ CITIES = {"Bengaluru": "bengaluru|bangalore", "Hyderabad": "hyderabad", "Pune": 
 
 def tag(job):
     title, location = job["title"].replace("_", " "), job["location"]
-    job["level"] = ("Intern or fresher" if FRESHER.search(title) else
-                    "Early career" if EARLY.search(title) else "Check experience")
+    years = job.get("years", YEARS.get(job["url"]))
+    job["years"] = years
+    if re.search(r"\bintern(ship)?\b", title, re.I):
+        job["level"] = "Internship"
+    elif years is not None and years >= 1:
+        job["level"] = "Experienced"
+    elif years == 0 or FRESHER.search(title):
+        job["level"] = "Fresher"
+    else:
+        job["level"] = "Not stated"
     job["category"] = next((n for n, p in CATEGORIES if re.search(p, title, re.I)), "Other")
     job["city"] = next((c for c, p in CITIES.items() if re.search(p, location, re.I)), "Other or remote")
     return job
+
+YEARS = {}  # apply link -> minimum years of experience the job asks for (0 means freshers can apply)
+NO_EXP = re.compile(r"freshers? (can|may|are welcome|welcome|eligible)|no (prior |previous |work )?experience (is )?(required|needed)", re.I)
+NUMBER = re.compile(r"(?<![\d.])(\d{1,2})\s*(?:\+|(?:-|–|—|to)\s*\d{1,2}\s*\+?)?\s*(?:years?|yrs?)\b", re.I)
+
+def min_years(text):
+    """Return the lowest experience asked for, or None when the text doesn't say."""
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(text or "")))
+    if NO_EXP.search(text):
+        return 0
+    found = [int(m[1]) for m in NUMBER.finditer(text)
+             if int(m[1]) <= 15 and "experience" in text[max(0, m.start() - 60):m.end() + 60].lower()]
+    return min(found) if found else None
+
+def remember(kind, data, slug):
+    for j in data if kind == "lever" else data["content" if kind == "smartrecruiters" else "jobs"]:
+        if kind == "greenhouse":
+            url, years = j["absolute_url"], min_years(j.get("content"))
+        elif kind == "lever":
+            parts = [j.get("descriptionPlain"), j.get("additionalPlain")] + [x.get("content") for x in j.get("lists") or []]
+            url, years = j["hostedUrl"], min_years(" ".join(p or "" for p in parts))
+        elif kind == "ashby":
+            url, years = j["jobUrl"], min_years(j.get("descriptionPlain"))
+        else:
+            level = (j.get("experienceLevel") or {}).get("id")
+            url = f"https://jobs.smartrecruiters.com/{slug}/{j['id']}"
+            years = {"internship": 0, "entry_level": 0, "associate": 1, "mid_senior_level": 3, "director": 8, "executive": 10}.get(level)
+        YEARS[url] = years
 
 def parse(kind, data, slug=""):
     if kind == "smartrecruiters":
@@ -90,6 +126,7 @@ def load(kind, slug):
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
         rows += parse(kind, data, slug)
+        remember(kind, data, slug)
         offset += 100
         if kind != "smartrecruiters" or offset >= data.get("totalFound", 0):
             return rows
@@ -149,7 +186,8 @@ def pick(company, rows):
         url = safe_link([o.get("apply_link") or "" for o in r.get("apply_options") or []]
                         + [r.get("job_apply_link") or ""])
         if re.search(BIG[company], r.get("employer_name") or "", re.I) and wanted(title, place) and url:
-            jobs.append({"company": company, "title": title, "location": place.strip(", "), "url": url})
+            jobs.append({"company": company, "title": title, "location": place.strip(", "), "url": url,
+                         "years": min_years(r.get("job_description"))})
     return jobs
 
 def big_companies():
@@ -200,7 +238,7 @@ def main():
     if len(failed) == len(SOURCES):
         raise SystemExit("All feeds failed; jobs.json left unchanged")
     jobs = [tag(j) for j in unique(jobs + big_companies())]
-    order = ["Intern or fresher", "Early career", "Check experience"]
+    order = ["Internship", "Fresher", "Not stated", "Experienced"]
     jobs.sort(key=lambda j: order.index(j["level"]))  # interns first
     with open("jobs.json", "w", encoding="utf-8") as f:
         json.dump({"updated": datetime.now(timezone.utc).isoformat(), "jobs": jobs}, f, indent=1)
