@@ -31,61 +31,75 @@ a.btn{background:var(--blue);color:#fff;text-decoration:none;text-align:center;p
 .links a{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff;text-decoration:none}
 .note{padding:12px 16px;border-left:4px solid var(--orange);background:var(--card);color:var(--mute)}
 :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+#list{align-items:start}
+summary{cursor:pointer;font-weight:600}
+details.card{gap:0}details.card summary{display:flex;align-items:center;gap:10px;list-style:none}
+details.card[open]{grid-column:1/-1}
+.count{margin-left:auto;color:var(--orange);font-size:.9rem}
+.job{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
+.job>div{flex:1 1 220px}
+.dir{padding:12px 16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 </style></head><body>
 <nav><span class="brand"><img src="logo.png" alt="">Intervyx</span><a class="btn" href="https://intervyx-ai.vercel.app/dashboard">Back to dashboard</a></nav>
 <main>
 <h1>Find your first job</h1>
 <p class="sub">Internships and early-career openings in India</p>
-<input id="q" type="search" aria-label="Search jobs" placeholder="Search role, company or city">
 <div class="row" id="tabs">
 <button data-level="" aria-pressed="true">All jobs</button>
 <button data-level="Intern or fresher" aria-pressed="false">Internships and fresher</button>
 <button data-level="Early career" aria-pressed="false">Early career</button>
+<button data-level="Check experience" aria-pressed="false">Other roles (check experience)</button>
 </div>
 <div class="row">
+<select id="company" aria-label="Company"><option value="">All companies</option></select>
 <select id="category" aria-label="Field"><option value="">All fields</option></select>
 <select id="city" aria-label="City"><option value="">All cities</option></select>
-<select id="company" aria-label="Company"><option value="">All companies</option></select>
 </div>
 <p class="meta" id="status">Loading jobs…</p>
 <div id="list"></div>
-<button id="more" hidden>Show more jobs</button>
-<h2>Apply on official company sites</h2>
-<p class="links">
-<a href="https://www.tcs.com/careers">TCS</a><a href="https://www.infosys.com/careers">Infosys</a><a href="https://www.hcltech.com/careers">HCLTech</a><a href="https://careers.cognizant.com">Cognizant</a><a href="https://www.accenture.com/in-en/careers">Accenture</a><a href="https://www.amazon.jobs">Amazon</a><a href="https://www.google.com/about/careers/applications">Google</a><a href="https://careers.microsoft.com">Microsoft</a><a href="https://careers.oracle.com">Oracle</a>
-</p>
+<h2>Company career pages</h2>
+<details class="dir"><summary>Big companies</summary><p class="links"><a href="https://www.tcs.com/careers" target="_blank" rel="noopener">TCS</a><a href="https://www.infosys.com/careers" target="_blank" rel="noopener">Infosys</a><a href="https://www.hcltech.com/careers" target="_blank" rel="noopener">HCLTech</a><a href="https://careers.wipro.com" target="_blank" rel="noopener">Wipro</a><a href="https://careers.cognizant.com" target="_blank" rel="noopener">Cognizant</a><a href="https://www.accenture.com/in-en/careers" target="_blank" rel="noopener">Accenture</a><a href="https://www.capgemini.com/careers" target="_blank" rel="noopener">Capgemini</a><a href="https://www.ibm.com/careers" target="_blank" rel="noopener">IBM</a><a href="https://www.deloitte.com/careers" target="_blank" rel="noopener">Deloitte</a><a href="https://www.google.com/about/careers/applications" target="_blank" rel="noopener">Google</a><a href="https://careers.microsoft.com" target="_blank" rel="noopener">Microsoft</a><a href="https://www.amazon.jobs" target="_blank" rel="noopener">Amazon</a><a href="https://www.apple.com/careers" target="_blank" rel="noopener">Apple</a><a href="https://careers.oracle.com" target="_blank" rel="noopener">Oracle</a><a href="https://www.adobe.com/careers" target="_blank" rel="noopener">Adobe</a><a href="https://www.salesforce.com/company/careers" target="_blank" rel="noopener">Salesforce</a><a href="https://jobs.sap.com" target="_blank" rel="noopener">SAP</a><a href="https://www.nvidia.com/en-us/about-nvidia/careers" target="_blank" rel="noopener">NVIDIA</a><a href="https://careers.cisco.com" target="_blank" rel="noopener">Cisco</a><a href="https://www.flipkartcareers.com" target="_blank" rel="noopener">Flipkart</a><a href="https://careers.techmahindra.com" target="_blank" rel="noopener">Tech&nbsp;Mahindra</a><a href="https://www.ltm.com/careers" target="_blank" rel="noopener">LTIMindtree</a></p></details>
+<details class="dir"><summary>Mid-size and other tech companies</summary><p class="links"><a href="https://www.zoho.com/careers" target="_blank" rel="noopener">Zoho</a><a href="https://zerodha.com/careers" target="_blank" rel="noopener">Zerodha</a><a href="https://www.browserstack.com/careers" target="_blank" rel="noopener">BrowserStack</a><a href="https://www.postman.com/company/careers" target="_blank" rel="noopener">Postman</a><a href="https://www.chargebee.com/careers" target="_blank" rel="noopener">Chargebee</a><a href="https://careers.mphasis.com" target="_blank" rel="noopener">Mphasis</a><a href="https://www.coforge.com/careers" target="_blank" rel="noopener">Coforge</a><a href="https://hexaware.com/careers" target="_blank" rel="noopener">Hexaware</a><a href="https://www.zensar.com/careers" target="_blank" rel="noopener">Zensar</a><a href="https://www.kpit.com/careers" target="_blank" rel="noopener">KPIT</a><a href="https://www.cyient.com/careers" target="_blank" rel="noopener">Cyient</a><a href="https://www.birlasoft.com/careers" target="_blank" rel="noopener">Birlasoft</a><a href="https://www.virtusa.com/careers" target="_blank" rel="noopener">Virtusa</a><a href="https://www.nagarro.com/en/careers" target="_blank" rel="noopener">Nagarro</a><a href="https://newgensoft.com/company/careers" target="_blank" rel="noopener">Newgen</a><a href="https://www.persistent.com/careers" target="_blank" rel="noopener">Persistent</a><a href="https://www.tataelxsi.com/careers" target="_blank" rel="noopener">Tata&nbsp;Elxsi</a><a href="https://www.happiestminds.com/careers" target="_blank" rel="noopener">Happiest&nbsp;Minds</a><a href="https://www.sonata-software.com/careers" target="_blank" rel="noopener">Sonata&nbsp;Software</a></p></details>
+<details class="dir"><summary>Startups and product companies we track</summary><p class="links"><a href="https://boards.greenhouse.io/razorpaysoftwareprivatelimited" target="_blank" rel="noopener">Razorpay</a><a href="https://boards.greenhouse.io/inmobi" target="_blank" rel="noopener">InMobi</a><a href="https://boards.greenhouse.io/rubrik" target="_blank" rel="noopener">Rubrik</a><a href="https://boards.greenhouse.io/okta" target="_blank" rel="noopener">Okta</a><a href="https://boards.greenhouse.io/zscaler" target="_blank" rel="noopener">Zscaler</a><a href="https://jobs.lever.co/meesho" target="_blank" rel="noopener">Meesho</a><a href="https://jobs.lever.co/cred" target="_blank" rel="noopener">CRED</a><a href="https://jobs.lever.co/paytm" target="_blank" rel="noopener">Paytm</a><a href="https://jobs.ashbyhq.com/atlan" target="_blank" rel="noopener">Atlan</a><a href="https://boards.greenhouse.io/netskope" target="_blank" rel="noopener">Netskope</a><a href="https://boards.greenhouse.io/highradius" target="_blank" rel="noopener">HighRadius</a><a href="https://boards.greenhouse.io/twilio" target="_blank" rel="noopener">Twilio</a><a href="https://boards.greenhouse.io/purestorage" target="_blank" rel="noopener">Pure Storage</a><a href="https://jobs.lever.co/zeta" target="_blank" rel="noopener">Zeta</a><a href="https://jobs.lever.co/mindtickle" target="_blank" rel="noopener">Mindtickle</a><a href="https://jobs.lever.co/fampay" target="_blank" rel="noopener">FamPay</a><a href="https://jobs.ashbyhq.com/sarvam" target="_blank" rel="noopener">Sarvam AI</a><a href="https://careers.smartrecruiters.com/Swiggy" target="_blank" rel="noopener">Swiggy</a><a href="https://careers.smartrecruiters.com/Freshworks" target="_blank" rel="noopener">Freshworks</a><a href="https://boards.greenhouse.io/mongodb" target="_blank" rel="noopener">MongoDB</a><a href="https://boards.greenhouse.io/databricks" target="_blank" rel="noopener">Databricks</a><a href="https://boards.greenhouse.io/cloudflare" target="_blank" rel="noopener">Cloudflare</a><a href="https://boards.greenhouse.io/stripe" target="_blank" rel="noopener">Stripe</a><a href="https://boards.greenhouse.io/elastic" target="_blank" rel="noopener">Elastic</a><a href="https://boards.greenhouse.io/gitlab" target="_blank" rel="noopener">GitLab</a><a href="https://boards.greenhouse.io/coinbase" target="_blank" rel="noopener">Coinbase</a><a href="https://boards.greenhouse.io/airbnb" target="_blank" rel="noopener">Airbnb</a><a href="https://boards.greenhouse.io/samsara" target="_blank" rel="noopener">Samsara</a><a href="https://boards.greenhouse.io/groww" target="_blank" rel="noopener">Groww</a><a href="https://careers.smartrecruiters.com/Visa" target="_blank" rel="noopener">Visa</a><a href="https://careers.smartrecruiters.com/ServiceNow" target="_blank" rel="noopener">ServiceNow</a><a href="https://careers.smartrecruiters.com/BoschGroup" target="_blank" rel="noopener">Bosch</a><a href="https://careers.smartrecruiters.com/WesternDigital" target="_blank" rel="noopener">Western Digital</a></p></details>
 <p class="note">Never pay anyone for a job or interview.</p>
 </main>
 <script>
-const $=id=>document.getElementById(id),keys=["category","city","company"];
-let jobs=[],level="",limit=18,checked="";
+const $=id=>document.getElementById(id),keys=["company","category","city"];
+let jobs=[],level="",checked="";
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-function card(j){
-  const c=el("article","card"),top=el("div","top");
-  top.append(el("span","logo",j.company[0]),el("span","",j.company));
-  c.append(top,el("h2","",j.title),el("div","meta",j.location));
-  if(j.level)c.append(el("span","tag",j.level));
+function row(j){
+  const r=el("div","job"),info=el("div");
+  info.append(el("strong","",j.title),el("div","meta",[j.location,j.level].filter(Boolean).join(", ")));
+  r.append(info);
   if(j.url.startsWith("https://")){
-    const a=el("a","btn","View and apply");a.href=j.url;a.target="_blank";a.rel="noopener";c.append(a)}
-  return c;
+    const a=el("a","btn","View and apply");a.href=j.url;a.target="_blank";a.rel="noopener";r.append(a)}
+  return r;
+}
+function group(name,list){
+  const d=el("details","card"),s=el("summary");
+  s.append(el("span","logo",name[0]),el("strong","",name),el("span","count",list.length+(list.length>1?" jobs":" job")));
+  d.append(s);
+  // build the job rows only when the company is first opened
+  const fill=()=>{if(d.children.length===1)d.append(...list.map(row))};
+  d.addEventListener("toggle",fill);
+  if($("company").value){fill();d.open=true}
+  return d;
 }
 function show(){
-  const q=$("q").value.trim().toLowerCase();
-  const found=jobs.filter(j=>[j.title,j.company,j.location].join(" ").toLowerCase().includes(q)
-    &&(!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
-  $("list").replaceChildren(...found.slice(0,limit).map(card));
-  $("more").hidden=found.length<=limit;
-  $("status").textContent=found.length?found.length+" openings"+checked:"No openings match. Try another search or filter.";
+  const found=jobs.filter(j=>(!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
+  const groups={};
+  found.forEach(j=>(groups[j.company]=groups[j.company]||[]).push(j));
+  const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
+  $("list").replaceChildren(...names.map(n=>group(n,groups[n])));
+  $("status").textContent=found.length?found.length+" openings at "+names.length+" companies"+checked:"No openings match. Try another filter.";
 }
-function reset(){limit=18;show()}
-["q",...keys].forEach(id=>$(id).addEventListener("input",reset));
+keys.forEach(k=>$(k).addEventListener("change",show));
 $("tabs").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   level=b.dataset.level;
   [...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));
-  reset();
+  show();
 });
-$("more").addEventListener("click",()=>{limit+=18;show()});
 fetch("jobs.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   jobs=d.jobs;
   if(d.updated)checked=", last checked "+new Date(d.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
