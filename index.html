@@ -32,6 +32,7 @@ a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(-
 <select id="city" aria-label="City"><option value="">All cities</option></select>
 <select id="level" aria-label="Level"><option value="">All levels</option></select>
 </div>
+<p><small id="checked"></small></p>
 <p id="status">Loading jobs…</p>
 <ul id="list"></ul>
 <h2>Top IT companies: apply on their official sites</h2>
@@ -51,7 +52,7 @@ function show(){
     s.textContent=[j.company,j.location,j.category,j.level].filter(Boolean).join(", ");li.append(a,s);return li;}));
   $("status").textContent=found.length?found.length+" openings":"No openings match. Try another search or check the company sites below.";
 }
-fetch("jobs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{jobs=d.jobs;keys.forEach(k=>[...new Set(jobs.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v))));show()})
+fetch("jobs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{jobs=d.jobs;$("checked").textContent="Last checked: "+new Date(d.updated).toLocaleString("en-IN");keys.forEach(k=>[...new Set(jobs.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v))));show()})
 .catch(()=>$("status").textContent="Jobs could not load. Please refresh later.");
 ["q",...keys].forEach(id=>$(id).addEventListener("input",show));
 </script></body></html>
