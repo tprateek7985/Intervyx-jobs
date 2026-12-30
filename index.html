@@ -5,55 +5,91 @@
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
-:root{--ink:#fff;--mute:#b4c0d8;--line:#ffffff1f;--card:#ffffff0f;--blue:#1b6ac9;--orange:#ffab73;color-scheme:dark}
-body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0a2a55,#0d1c3f 60%,#2a2130) fixed;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#0a1130}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.3rem}
-.brand img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
-main{max-width:860px;margin:0 auto;padding:24px 16px}
-h1{margin:0 0 16px;line-height:1.25}
-input,select{box-sizing:border-box;padding:12px;font:inherit;color:var(--ink);background:#132447;border:1px solid var(--line);border-radius:12px}
-input{width:100%}select{flex:1 1 150px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-ul{list-style:none;padding:0;display:grid;gap:10px}
-li{padding:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-a{color:var(--orange)}li a{color:var(--ink);font-weight:600}
-small{display:block;color:var(--mute)}
-.btn{background:var(--blue);color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:600}
-.top a{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff;text-decoration:none}
-a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange)}
+:root{--mute:#b4c0d8;--line:#ffffff1f;--card:#ffffff0f;--blue:#1b6ac9;--orange:#ffab73;color-scheme:dark}
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0a2a55,#0d1c3f 60%,#2a2130) fixed;color:#fff;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#0a1130}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+.brand img{width:34px;height:34px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+main{max-width:1040px;margin:0 auto;padding:24px 16px}
+h1{margin:0;line-height:1.25}p.sub{margin:4px 0 16px;color:var(--mute)}
+input,select,button{box-sizing:border-box;font:inherit;color:#fff;background:#132447;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+input{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.row select{flex:1 1 160px}
+button{cursor:pointer;border-radius:99px;padding:8px 16px}
+button[aria-pressed=true]{background:var(--orange);color:#201008;border-color:var(--orange);font-weight:600}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin:12px 0}
+.card{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.card:hover{border-color:var(--orange)}
+.top{display:flex;align-items:center;gap:10px;font-weight:600}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blue);font-weight:800}
+.card h2{font-size:1.02rem;margin:0;line-height:1.4}
+.meta{color:var(--mute);font-size:.9rem}
+.tag{align-self:flex-start;font-size:.8rem;padding:3px 10px;border-radius:99px;background:#ffab7326;color:var(--orange)}
+a.btn{background:var(--blue);color:#fff;text-decoration:none;text-align:center;padding:10px 14px;border-radius:10px;font-weight:600}
+.card a.btn{margin-top:auto}
+#more{display:block;margin:0 auto}
+.links a{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:#fff;text-decoration:none}
+.note{padding:12px 16px;border-left:4px solid var(--orange);background:var(--card);color:var(--mute)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 </style></head><body>
 <nav><span class="brand"><img src="logo.png" alt="">Intervyx</span><a class="btn" href="https://intervyx-ai.vercel.app/dashboard">Back to dashboard</a></nav>
 <main>
-<h1>Internships and fresher jobs in India</h1>
-<input id="q" type="search" aria-label="Search jobs" placeholder="Search by role, company or city">
-<div class="filters">
-<select id="company" aria-label="Company"><option value="">All companies</option></select>
-<select id="category" aria-label="Category"><option value="">All categories</option></select>
-<select id="city" aria-label="City"><option value="">All cities</option></select>
-<select id="level" aria-label="Level"><option value="">All levels</option></select>
+<h1>Find your first job</h1>
+<p class="sub">Internships and early-career openings in India</p>
+<input id="q" type="search" aria-label="Search jobs" placeholder="Search role, company or city">
+<div class="row" id="tabs">
+<button data-level="" aria-pressed="true">All jobs</button>
+<button data-level="Intern or fresher" aria-pressed="false">Internships and fresher</button>
+<button data-level="Early career" aria-pressed="false">Early career</button>
 </div>
-<p><small id="checked"></small></p>
-<p id="status">Loading jobs…</p>
-<ul id="list"></ul>
-<h2>Top IT companies: apply on their official sites</h2>
-<p class="top">
+<div class="row">
+<select id="category" aria-label="Field"><option value="">All fields</option></select>
+<select id="city" aria-label="City"><option value="">All cities</option></select>
+<select id="company" aria-label="Company"><option value="">All companies</option></select>
+</div>
+<p class="meta" id="status">Loading jobs…</p>
+<div id="list"></div>
+<button id="more" hidden>Show more jobs</button>
+<h2>Apply on official company sites</h2>
+<p class="links">
 <a href="https://www.tcs.com/careers">TCS</a><a href="https://www.infosys.com/careers">Infosys</a><a href="https://www.hcltech.com/careers">HCLTech</a><a href="https://careers.cognizant.com">Cognizant</a><a href="https://www.accenture.com/in-en/careers">Accenture</a><a href="https://www.amazon.jobs">Amazon</a><a href="https://www.google.com/about/careers/applications">Google</a><a href="https://careers.microsoft.com">Microsoft</a><a href="https://careers.oracle.com">Oracle</a>
 </p>
-<p><small>Never pay anyone for a job or interview.</small></p>
+<p class="note">Never pay anyone for a job or interview.</p>
 </main>
 <script>
-let jobs=[];const $=id=>document.getElementById(id),keys=["company","category","city","level"];
-function show(){
-  const q=$("q").value.toLowerCase();
-  const found=jobs.filter(j=>(j.title+j.company+j.location).toLowerCase().includes(q)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
-  $("list").replaceChildren(...found.map(j=>{
-    const li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("small");
-    a.textContent=j.title;if(j.url.startsWith("https://"))a.href=j.url;a.target="_blank";a.rel="noopener";
-    s.textContent=[j.company,j.location,j.category,j.level].filter(Boolean).join(", ");li.append(a,s);return li;}));
-  $("status").textContent=found.length?found.length+" openings":"No openings match. Try another search or check the company sites below.";
+const $=id=>document.getElementById(id),keys=["category","city","company"];
+let jobs=[],level="",limit=18,checked="";
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function card(j){
+  const c=el("article","card"),top=el("div","top");
+  top.append(el("span","logo",j.company[0]),el("span","",j.company));
+  c.append(top,el("h2","",j.title),el("div","meta",j.location));
+  if(j.level)c.append(el("span","tag",j.level));
+  if(j.url.startsWith("https://")){
+    const a=el("a","btn","View and apply");a.href=j.url;a.target="_blank";a.rel="noopener";c.append(a)}
+  return c;
 }
-fetch("jobs.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{jobs=d.jobs;$("checked").textContent="Last checked: "+new Date(d.updated).toLocaleString("en-IN");keys.forEach(k=>[...new Set(jobs.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v))));show()})
-.catch(()=>$("status").textContent="Jobs could not load. Please refresh later.");
-["q",...keys].forEach(id=>$(id).addEventListener("input",show));
+function show(){
+  const q=$("q").value.trim().toLowerCase();
+  const found=jobs.filter(j=>[j.title,j.company,j.location].join(" ").toLowerCase().includes(q)
+    &&(!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
+  $("list").replaceChildren(...found.slice(0,limit).map(card));
+  $("more").hidden=found.length<=limit;
+  $("status").textContent=found.length?found.length+" openings"+checked:"No openings match. Try another search or filter.";
+}
+function reset(){limit=18;show()}
+["q",...keys].forEach(id=>$(id).addEventListener("input",reset));
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  level=b.dataset.level;
+  [...$("tabs").children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+  reset();
+});
+$("more").addEventListener("click",()=>{limit+=18;show()});
+fetch("jobs.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  jobs=d.jobs;
+  if(d.updated)checked=", last checked "+new Date(d.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+  keys.forEach(k=>[...new Set(jobs.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v))));
+  show();
+}).catch(()=>$("status").textContent="Jobs could not load. Please refresh later.");
 </script></body></html>
