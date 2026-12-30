@@ -1,5 +1,5 @@
 """Fetch India intern/fresher jobs from public job feeds into jobs.json."""
-import json, re, urllib.request
+import json, os, re, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 SOURCES = [
@@ -100,6 +100,56 @@ def unique(jobs):
         seen.setdefault((j["company"], j["title"].strip().lower(), j["location"].strip().lower()), j)
     return list(seen.values())
 
+# Companies without a public feed, searched through JSearch (name: employer-name pattern)
+BIG = {
+    "TCS": r"\btcs\b|tata consultancy", "Infosys": r"infosys", "HCLTech": r"\bhcl", "Tech Mahindra": r"tech mahindra",
+    "Accenture": r"accenture", "Cognizant": r"cognizant", "Wipro": r"wipro", "LTIMindtree": r"ltimindtree|\bltm\b",
+    "Google": r"^google\b", "Microsoft": r"^microsoft\b", "Amazon": r"^amazon\b|\baws\b", "Apple": r"^apple\b",
+}
+PER_DAY = 6  # 6 searches a day is about 180 a month; the free plan allows 200
+
+def search(company, key):
+    q = urllib.parse.urlencode({"query": f"{company} fresher intern jobs in India", "country": "in", "date_posted": "month"})
+    req = urllib.request.Request("https://api.openwebninja.com/jsearch/search-v2?" + q,
+                                 headers={"x-api-key": key, "User-Agent": "IntervyxJobs/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        data = json.load(r)["data"]
+    return data["jobs"] if isinstance(data, dict) else data
+
+def pick(company, rows):
+    jobs = []
+    for r in rows:
+        title, place = r.get("job_title") or "", f"{r.get('job_city') or ''}, India"
+        direct = [o["apply_link"] for o in r.get("apply_options") or [] if o.get("is_direct")]
+        url = direct[0] if direct else r.get("job_apply_link") or ""
+        if re.search(BIG[company], r.get("employer_name") or "", re.I) and wanted(title, place) and url.startswith("https://"):
+            jobs.append({"company": company, "title": title, "location": place.strip(", "), "url": url})
+    return jobs
+
+def big_companies():
+    try:
+        with open("big.json", encoding="utf-8") as f:
+            state = json.load(f)
+    except (OSError, ValueError):
+        state = {"last": 0, "turn": 0, "jobs": {}}
+    key, now = os.environ.get("JSEARCH_KEY"), datetime.now(timezone.utc).timestamp()
+    if not key:
+        print("JSEARCH_KEY not set: skipping big company search")
+    elif now - state["last"] >= 23 * 3600:  # once a day, to stay inside the free limit
+        names = list(BIG)
+        for i in range(PER_DAY):
+            company = names[(state["turn"] + i) % len(names)]
+            try:
+                rows = search(company, key)
+                state["jobs"][company] = pick(company, rows)
+                print(f"{company}: {len(rows)} results, {len(state['jobs'][company])} kept")
+            except Exception as e:
+                print(f"FAILED {company}: {e}")
+        state.update(last=now, turn=(state["turn"] + PER_DAY) % len(names))
+        with open("big.json", "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=1)
+    return [j for found in state["jobs"].values() for j in found]
+
 def main():
     try:
         with open("jobs.json", encoding="utf-8") as f:
@@ -119,7 +169,7 @@ def main():
             jobs += [j for j in old if j["company"] == company]  # keep last good data
     if len(failed) == len(SOURCES):
         raise SystemExit("All feeds failed; jobs.json left unchanged")
-    jobs = [tag(j) for j in unique(jobs)]
+    jobs = [tag(j) for j in unique(jobs + big_companies())]
     jobs.sort(key=lambda j: j["level"] != "Intern or fresher")  # interns first
     with open("jobs.json", "w", encoding="utf-8") as f:
         json.dump({"updated": datetime.now(timezone.utc).isoformat(), "jobs": jobs}, f, indent=1)
