@@ -1,5 +1,5 @@
 """Fetch India intern/fresher jobs from public job feeds into jobs.json."""
-import json, os, re, urllib.parse, urllib.request
+import json, os, re, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 SOURCES = [
@@ -31,7 +31,6 @@ SOURCES = [
     ("Coinbase", "greenhouse", "coinbase"),
     ("Airbnb", "greenhouse", "airbnb"),
     ("Samsara", "greenhouse", "samsara"),
-    ("PhonePe", "greenhouse", "phonepe"),
     ("Groww", "greenhouse", "groww"),
     ("Visa", "smartrecruiters", "Visa"),
     ("ServiceNow", "smartrecruiters", "ServiceNow"),
@@ -110,10 +109,23 @@ PER_DAY = 6  # 6 searches a day is about 180 a month; the free plan allows 200
 
 def search(company, key):
     q = urllib.parse.urlencode({"query": f"{company} fresher intern jobs in India", "country": "in", "date_posted": "month"})
-    req = urllib.request.Request("https://api.openwebninja.com/jsearch/search-v2?" + q,
-                                 headers={"x-api-key": key, "User-Agent": "IntervyxJobs/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = json.load(r)["data"]
+    # a key works only on the site that issued it, so try OpenWeb Ninja, then RapidAPI
+    services = [("https://api.openwebninja.com/jsearch/search-v2?", {"x-api-key": key}),
+                ("https://jsearch.p.rapidapi.com/search-v2?",
+                 {"X-RapidAPI-Key": key, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"})]
+    errors = []
+    for url, headers in services:
+        req = urllib.request.Request(url + q, headers={**headers, "User-Agent": "IntervyxJobs/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.load(r)["data"]
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (401, 403):
+                raise
+            errors.append(f"{e.code} {e.read(200).decode(errors='replace')}")
+    else:
+        raise PermissionError(" | ".join(errors))
     return data["jobs"] if isinstance(data, dict) else data
 
 def pick(company, rows):
@@ -143,11 +155,15 @@ def big_companies():
                 rows = search(company, key)
                 state["jobs"][company] = pick(company, rows)
                 print(f"{company}: {len(rows)} results, {len(state['jobs'][company])} kept")
+            except PermissionError as e:
+                print(f"JSearch refused the key: {e}")
+                break  # don't record this attempt, so the next run tries again
             except Exception as e:
                 print(f"FAILED {company}: {e}")
-        state.update(last=now, turn=(state["turn"] + PER_DAY) % len(names))
-        with open("big.json", "w", encoding="utf-8") as f:
-            json.dump(state, f, indent=1)
+        else:
+            state.update(last=now, turn=(state["turn"] + PER_DAY) % len(names))
+            with open("big.json", "w", encoding="utf-8") as f:
+                json.dump(state, f, indent=1)
     return [j for found in state["jobs"].values() for j in found]
 
 def main():
