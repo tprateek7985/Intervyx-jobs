@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:31:41.842003+00:00",
+ "updated": "2026-12-30T05:37:19.671430+00:00",
  "jobs": [
   {
    "company": "Rubrik",
@@ -125,6 +125,24 @@
    "url": "https://jobs.ashbyhq.com/sarvam/9b015b98-4dc8-4e28-9ea8-15152157a87e",
    "level": "Intern or fresher",
    "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Infosys",
+   "title": "IoT Software Engineer Intern",
+   "location": "Navi Mumbai, India",
+   "url": "https://www.flarebox.in/openings/6b1d514421a568ee5d56bfd0",
+   "level": "Intern or fresher",
+   "category": "Software",
+   "city": "Mumbai"
+  },
+  {
+   "company": "HCLTech",
+   "title": "Campus Trainee (Graduate Trainee Intern)",
+   "location": "Bengaluru, India",
+   "url": "https://artofcode.in/jobs/campus-trainee-graduate-trainee-intern-at-hcltech-bengaluru-karnataka-india",
+   "level": "Intern or fresher",
+   "category": "Other",
    "city": "Bengaluru"
   },
   {

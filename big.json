@@ -1,0 +1,26 @@
+{
+ "last": 1798609012.442486,
+ "turn": 6,
+ "jobs": {
+  "TCS": [],
+  "Infosys": [
+   {
+    "company": "Infosys",
+    "title": "IoT Software Engineer Intern",
+    "location": "Navi Mumbai, India",
+    "url": "https://www.flarebox.in/openings/6b1d514421a568ee5d56bfd0"
+   }
+  ],
+  "HCLTech": [
+   {
+    "company": "HCLTech",
+    "title": "Campus Trainee (Graduate Trainee Intern)",
+    "location": "Bengaluru, India",
+    "url": "https://artofcode.in/jobs/campus-trainee-graduate-trainee-intern-at-hcltech-bengaluru-karnataka-india"
+   }
+  ],
+  "Tech Mahindra": [],
+  "Accenture": [],
+  "Cognizant": []
+ }
+}
