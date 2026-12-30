@@ -45,7 +45,7 @@ URLS = {
 }
 INDIA = re.compile(r"\b(india|bengaluru|bangalore|hyderabad|pune|mumbai|delhi|gurgaon|gurugram|noida|chennai|kolkata)\b", re.I)
 FRESHER = re.compile(r"\b(intern|internship|fresher|trainee|graduate|apprentice|apprenticeship|entry[- ]level|campus|university|new grad)\b", re.I)
-SENIOR = re.compile(r"\b(senior|sr|lead|manager|principal|staff|director|head|architect|vp|avp|ii|iii|iv)\b", re.I)
+SENIOR = re.compile(r"\b(senior|sr|lead|manager|principal|staff|director|head|architect|vp|avp|ii|iii|iv|expert|sde[- ]?[234]|[2-9]\+? ?(years|yrs))\b", re.I)
 EARLY = re.compile(r"\b(associate|junior|jr)\b|\b(engineer|developer|analyst|sde|sdet)[\s-]*(i|1)\b", re.I)
 CATEGORIES = [
     ("HR", r"talent|recruit|human resources|\bhr\b|people"),
@@ -58,7 +58,8 @@ CITIES = {"Bengaluru": "bengaluru|bangalore", "Hyderabad": "hyderabad", "Pune": 
 
 def tag(job):
     title, location = job["title"], job["location"]
-    job["level"] = "Intern or fresher" if FRESHER.search(title) else "Early career"
+    job["level"] = ("Intern or fresher" if FRESHER.search(title) else
+                    "Early career" if EARLY.search(title) else "Check experience")
     job["category"] = next((n for n, p in CATEGORIES if re.search(p, title, re.I)), "Other")
     job["city"] = next((c for c, p in CITIES.items() if re.search(p, location, re.I)), "Other or remote")
     return job
@@ -76,8 +77,7 @@ def parse(kind, data, slug=""):
     return [(j["title"], j.get("location", ""), j["jobUrl"]) for j in data["jobs"] if j.get("isListed", True)]
 
 def wanted(title, location, entry=False):
-    return bool(INDIA.search(location or "") and (entry or FRESHER.search(title) or EARLY.search(title))
-                and not SENIOR.search(title))
+    return bool(INDIA.search(location or "") and not SENIOR.search(title))
 
 def load(kind, slug):
     rows, offset = [], 0
@@ -199,7 +199,8 @@ def main():
     if len(failed) == len(SOURCES):
         raise SystemExit("All feeds failed; jobs.json left unchanged")
     jobs = [tag(j) for j in unique(jobs + big_companies())]
-    jobs.sort(key=lambda j: j["level"] != "Intern or fresher")  # interns first
+    order = ["Intern or fresher", "Early career", "Check experience"]
+    jobs.sort(key=lambda j: order.index(j["level"]))  # interns first
     with open("jobs.json", "w", encoding="utf-8") as f:
         json.dump({"updated": datetime.now(timezone.utc).isoformat(), "jobs": jobs}, f, indent=1)
     print(len(jobs), "jobs saved")
