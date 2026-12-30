@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T04:07:04.717729+00:00",
+ "updated": "2026-12-30T04:46:12.751018+00:00",
  "jobs": [
   {
    "company": "Rubrik",
    "title": "Product Management Intern",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
+   "url": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
    "level": "Intern or fresher",
    "category": "Product",
    "city": "Bengaluru"
@@ -243,6 +243,249 @@
    "level": "Early career",
    "category": "HR",
    "city": "Bengaluru"
+  },
+  {
+   "company": "Swiggy",
+   "title": "Domestic Destination Expert - CREW Captain",
+   "location": "Bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/Swiggy/6000000001674117",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Swiggy",
+   "title": "Captain 2",
+   "location": "Bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/Swiggy/6000000001500607",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Associate Recruiter",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=7217699",
+   "level": "Early career",
+   "category": "HR",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Associate Technical Services Engineer, Cloud",
+   "location": "Bengaluru",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511249",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Associate Technical Services Engineer, Cloud",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Associate TSE",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8238617",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Delhi NCR"
+  },
+  {
+   "company": "Stripe",
+   "title": " Credit Risk Operations Associate",
+   "location": "Bangalore ",
+   "url": "https://stripe.com/jobs/search?gh_jid=8104748",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Stripe",
+   "title": "Fraud Operations Associate (Mandarin Speaking)",
+   "location": "Bengaluru",
+   "url": "https://stripe.com/jobs/search?gh_jid=8076652",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Stripe",
+   "title": "Fraud Operations Associate SDC",
+   "location": "Bengaluru",
+   "url": "https://stripe.com/jobs/search?gh_jid=8158943",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Stripe",
+   "title": "Operations Associate, Financial Crimes EDD/PEP",
+   "location": "Bangalore ",
+   "url": "https://stripe.com/jobs/search?gh_jid=8102597",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Stripe",
+   "title": "People Support Associate (Core Ops)",
+   "location": "Bangalore",
+   "url": "https://stripe.com/jobs/search?gh_jid=8447255",
+   "level": "Early career",
+   "category": "HR",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Stripe",
+   "title": "People Support Associate (Recruitment Coordination)",
+   "location": "Bengaluru",
+   "url": "https://stripe.com/jobs/search?gh_jid=8447243",
+   "level": "Early career",
+   "category": "HR",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Stripe",
+   "title": "People Support Associate (Talent Mobility)",
+   "location": "Bengaluru",
+   "url": "https://stripe.com/jobs/search?gh_jid=8447237",
+   "level": "Early career",
+   "category": "HR",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Stripe",
+   "title": "Product Support Operations Associate, Weekend Shift",
+   "location": "Bengaluru",
+   "url": "https://stripe.com/jobs/search?gh_jid=7975698",
+   "level": "Early career",
+   "category": "Business",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Groww",
+   "title": "Associate - Enterprise Risk Management",
+   "location": "Bengaluru, India",
+   "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5079986101",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "Associate _ Project Management Associate",
+   "location": "coimbatore, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167203388",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Other or remote"
+  },
+  {
+   "company": "Bosch",
+   "title": "Developer : C++/ADAS",
+   "location": "bangalore, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164988028",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "Feature Owner for Functions",
+   "location": "bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164981140",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "IN_Bosch Rexroth India_Engineer / Executive _ Engineering Change Management & Project Co-ordination",
+   "location": "Sanand, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162039884",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Other or remote"
+  },
+  {
+   "company": "Bosch",
+   "title": "STIBO STEP Jr Developer",
+   "location": "bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000161763598",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "Process Associate ( CA OR Semi Qualified) ",
+   "location": "bangalore, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000158466524",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "B2R Associate",
+   "location": "bangalore, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000158264749",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "Electrical and Electronics Systems Integration Specialist",
+   "location": "bangalore, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000156768769",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "IN_RBAI_Senior Process Engineer Pick and Place",
+   "location": "Bangalore, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000155907509",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "MES Application Engineer",
+   "location": "Bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000145185264",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "Research Engineer \u2013 Neuro-Symbolic AI (Knowledge Graphs) & Multimodal Assistant Systems",
+   "location": "bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000139912519",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "IN_Bosch Rexroth India_Graduate Management Traninee_Engineering & Application",
+   "location": "Sanand, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000135641599",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Other or remote"
   }
  ]
 }
