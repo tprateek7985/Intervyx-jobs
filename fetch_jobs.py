@@ -22,6 +22,21 @@ SOURCES = [
     ("Sarvam AI", "ashby", "sarvam"),
     ("Swiggy", "smartrecruiters", "Swiggy"),
     ("Freshworks", "smartrecruiters", "Freshworks"),
+    ("MongoDB", "greenhouse", "mongodb"),
+    ("Databricks", "greenhouse", "databricks"),
+    ("Cloudflare", "greenhouse", "cloudflare"),
+    ("Stripe", "greenhouse", "stripe"),
+    ("Elastic", "greenhouse", "elastic"),
+    ("GitLab", "greenhouse", "gitlab"),
+    ("Coinbase", "greenhouse", "coinbase"),
+    ("Airbnb", "greenhouse", "airbnb"),
+    ("Samsara", "greenhouse", "samsara"),
+    ("PhonePe", "greenhouse", "phonepe"),
+    ("Groww", "greenhouse", "groww"),
+    ("Visa", "smartrecruiters", "Visa"),
+    ("ServiceNow", "smartrecruiters", "ServiceNow"),
+    ("Bosch", "smartrecruiters", "BoschGroup"),
+    ("Western Digital", "smartrecruiters", "WesternDigital"),
 ]
 URLS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{}/jobs",
@@ -30,7 +45,7 @@ URLS = {
     "smartrecruiters": "https://api.smartrecruiters.com/v1/companies/{}/postings?limit=100&country=in",
 }
 INDIA = re.compile(r"\b(india|bengaluru|bangalore|hyderabad|pune|mumbai|delhi|gurgaon|gurugram|noida|chennai|kolkata)\b", re.I)
-FRESHER = re.compile(r"\b(intern|internship|fresher|trainee|graduate|apprentice|entry[- ]level|campus)\b", re.I)
+FRESHER = re.compile(r"\b(intern|internship|fresher|trainee|graduate|apprentice|apprenticeship|entry[- ]level|campus|university|new grad)\b", re.I)
 SENIOR = re.compile(r"\b(senior|sr|lead|manager|principal|staff|director|head|architect|vp|avp|ii|iii|iv)\b", re.I)
 EARLY = re.compile(r"\b(associate|junior|jr)\b|\b(engineer|developer|analyst|sde|sdet)[\s-]*(i|1)\b", re.I)
 CATEGORIES = [
@@ -51,16 +66,18 @@ def tag(job):
 
 def parse(kind, data, slug=""):
     if kind == "smartrecruiters":
+        # the employer marks some roles as entry level even when the title doesn't say so
         return [(j["name"], (j.get("location") or {}).get("city", "") + ", India",
-                 f"https://jobs.smartrecruiters.com/{slug}/{j['id']}") for j in data["content"]]
+                 f"https://jobs.smartrecruiters.com/{slug}/{j['id']}",
+                 (j.get("experienceLevel") or {}).get("id") in ("internship", "entry_level")) for j in data["content"]]
     if kind == "greenhouse":
         return [(j["title"], (j.get("location") or {}).get("name", ""), j["absolute_url"]) for j in data["jobs"]]
     if kind == "lever":
         return [(j["text"], (j.get("categories") or {}).get("location", ""), j["hostedUrl"]) for j in data]
     return [(j["title"], j.get("location", ""), j["jobUrl"]) for j in data["jobs"] if j.get("isListed", True)]
 
-def wanted(title, location):
-    return bool(INDIA.search(location or "") and (FRESHER.search(title) or EARLY.search(title))
+def wanted(title, location, entry=False):
+    return bool(INDIA.search(location or "") and (entry or FRESHER.search(title) or EARLY.search(title))
                 and not SENIOR.search(title))
 
 def load(kind, slug):
@@ -93,7 +110,9 @@ def main():
     for company, kind, slug in SOURCES:
         try:
             rows = load(kind, slug)
-            jobs += [{"company": company, "title": t, "location": l, "url": u} for t, l, u in rows if wanted(t, l)]
+            jobs += [{"company": company, "title": t, "location": l, "url": u} for t, l, u, *entry in rows if wanted(t, l, *entry)]
+            found = [j for j in jobs if j["company"] == company]
+            print(f"{company}: {len(rows)} openings checked, {len(found)} kept")
         except Exception as e:
             print(f"FAILED {company}: {e}")
             failed.append(company)
