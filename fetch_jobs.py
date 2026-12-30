@@ -57,7 +57,7 @@ CITIES = {"Bengaluru": "bengaluru|bangalore", "Hyderabad": "hyderabad", "Pune": 
           "Delhi NCR": "delhi|gurgaon|gurugram|noida", "Chennai": "chennai", "Kolkata": "kolkata"}
 
 def tag(job):
-    title, location = job["title"], job["location"]
+    title, location = job["title"].replace("_", " "), job["location"]
     job["level"] = ("Intern or fresher" if FRESHER.search(title) else
                     "Early career" if EARLY.search(title) else "Check experience")
     job["category"] = next((n for n, p in CATEGORIES if re.search(p, title, re.I)), "Other")
@@ -77,6 +77,7 @@ def parse(kind, data, slug=""):
     return [(j["title"], j.get("location", ""), j["jobUrl"]) for j in data["jobs"] if j.get("isListed", True)]
 
 def wanted(title, location, entry=False):
+    title = title.replace("_", " ")  # "Manager_Siliguri" must still count as a manager role
     return bool(INDIA.search(location or "") and not SENIOR.search(title))
 
 def load(kind, slug):
