@@ -58,10 +58,11 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 <p class="sub">Internships and early-career openings in India</p>
 <div class="row" id="tabs">
 <button data-level="" aria-pressed="false">All jobs</button>
-<button data-level="students" aria-pressed="true">For students</button>
-<button data-level="Intern or fresher" aria-pressed="false">Internships and fresher</button>
-<button data-level="Early career" aria-pressed="false">Early career</button>
-<button data-level="Check experience" aria-pressed="false">Other roles (check experience)</button>
+<button data-level="students" aria-pressed="true">Internships, fresher and junior</button>
+<button data-level="Internship" aria-pressed="false">Internships only</button>
+<button data-level="Fresher" aria-pressed="false">Fresher jobs only</button>
+<button data-level="Early career" aria-pressed="false">Junior roles</button>
+<button data-level="Check experience" aria-pressed="false">Experience not stated in title</button>
 <button data-level="saved" aria-pressed="false">★ Saved</button>
 </div>
 <div class="row">
@@ -69,6 +70,7 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 <select id="category" aria-label="Field"><option value="">All fields</option></select>
 <select id="city" aria-label="City"><option value="">All cities</option></select>
 </div>
+<p class="note" id="help"></p>
 <p class="meta" id="status">Loading jobs…</p>
 <div id="list"></div>
 <h2>Company career pages</h2>
@@ -87,7 +89,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function row(j){
   const r=el("div","job"),info=el("div");
   const meta=el("div","meta",cap(j.location)+" ");
-  if(j.level)meta.append(el("span","tag "+(j.level==="Intern or fresher"?"green":j.level==="Early career"?"blue":""),j.level));
+  if(j.level)meta.append(el("span","tag "+(j.level==="Internship"||j.level==="Fresher"?"green":j.level==="Early career"?"blue":""),j.level==="Early career"?"Junior role":j.level==="Check experience"?"Experience not stated":j.level));
   info.append(el("strong","",clean(j.title)),meta);
   const star=el("button","star");
   const paint=()=>{const on=saved.has(j.url);star.textContent=on?"★":"☆";star.setAttribute("aria-label",on?"Remove saved job":"Save job")};
@@ -128,8 +130,18 @@ function group(name,list){
   if($("company").value){fill();d.open=true}
   return d;
 }
+const HELP={
+  "":"Every job listed here, including ones that may need experience. Senior and manager roles are not listed.",
+  students:"Internships, fresher jobs and junior roles together.",
+  Internship:"Titles that say Intern or Internship. Usually for current students or recent graduates.",
+  Fresher:"Titles that say Fresher, Trainee, Graduate, Apprentice, Entry level, Campus or University.",
+  "Early career":"Titles that say Associate, Junior, or Engineer / Developer / Analyst I. Some may ask for 1 to 2 years of experience.",
+  "Check experience":"The title does not say the level. Many of these need experience, so read the job description.",
+  saved:"Jobs you have starred on this device and browser."
+};
 function show(){
-  const found=jobs.filter(j=>(level==="students"?j.level!=="Check experience":level==="saved"?saved.has(j.url):!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
+  $("help").textContent=HELP[level]+(level==="saved"?"":" Always check eligibility before applying.");
+  const found=jobs.filter(j=>(level==="students"?["Internship","Fresher","Early career"].includes(j.level):level==="saved"?saved.has(j.url):!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
   const groups={};
   found.forEach(j=>(groups[j.company]=groups[j.company]||[]).push(j));
   const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
@@ -145,6 +157,9 @@ $("tabs").addEventListener("click",e=>{
 });
 fetch("jobs.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   jobs=d.jobs;
+  jobs.forEach(j=>{
+    if(j.level==="Intern or fresher")j.level=/\bintern(ship)?\b/i.test(j.title.replace(/_/g," "))?"Internship":"Fresher";
+  });
   if(d.updated)checked=", last checked "+new Date(d.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
   keys.forEach(k=>[...new Set(jobs.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v))));
   show();
