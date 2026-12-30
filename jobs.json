@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T09:59:02.854853+00:00",
+ "updated": "2026-12-30T10:42:51.080741+00:00",
  "jobs": [
   {
    "company": "Rubrik",
    "title": "Product Management Intern",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
+   "url": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
    "level": "Intern or fresher",
    "category": "Product",
    "city": "Bengaluru"
@@ -128,6 +128,15 @@
    "city": "Bengaluru"
   },
   {
+   "company": "Bosch",
+   "title": "IN_Bosch Rexroth India_Graduate Management Traninee_Engineering & Application",
+   "location": "Sanand, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000135641599",
+   "level": "Intern or fresher",
+   "category": "Software",
+   "city": "Other or remote"
+  },
+  {
    "company": "Razorpay",
    "title": "Associate, Performance Marketing",
    "location": "Bengaluru",
@@ -247,20 +256,20 @@
   {
    "company": "MongoDB",
    "title": "Associate Technical Services Engineer, Cloud",
-   "location": "Gurugram",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
-   "level": "Early career",
-   "category": "Software",
-   "city": "Delhi NCR"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Associate Technical Services Engineer, Cloud",
    "location": "Bengaluru",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=8511249",
    "level": "Early career",
    "category": "Software",
    "city": "Bengaluru"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Associate Technical Services Engineer, Cloud",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Delhi NCR"
   },
   {
    "company": "MongoDB",
@@ -348,6 +357,15 @@
    "title": "Associate - Enterprise Risk Management",
    "location": "Bengaluru, India",
    "url": "https://job-boards.eu.greenhouse.io/groww/jobs/5079986101",
+   "level": "Early career",
+   "category": "Other",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "ITS_Associate_IT Support",
+   "location": "bangalore, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167363699",
    "level": "Early career",
    "category": "Other",
    "city": "Bengaluru"
@@ -661,8 +679,8 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
+   "location": "Bangalore, IND; Mohali, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
@@ -670,8 +688,8 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND; Mohali, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
@@ -1301,7 +1319,7 @@
    "company": "HighRadius",
    "title": "Functional Consultant (M&A)",
    "location": "Hyderabad, Telangana, India",
-   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732931003",
+   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732917003",
    "level": "Check experience",
    "category": "Other",
    "city": "Hyderabad"
@@ -1364,7 +1382,7 @@
    "company": "Twilio",
    "title": "Technical Support Engineer 2",
    "location": "Remote - India",
-   "url": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
+   "url": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
    "level": "Check experience",
    "category": "Software",
    "city": "Other or remote"
@@ -1867,20 +1885,20 @@
   {
    "company": "MongoDB",
    "title": "Account Development Representative",
-   "location": "Gurugram",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318558",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Delhi NCR"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Account Development Representative",
    "location": "Bengaluru",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=7318466",
    "level": "Check experience",
    "category": "Business",
    "city": "Bengaluru"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Account Development Representative",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318558",
+   "level": "Check experience",
+   "category": "Business",
+   "city": "Delhi NCR"
   },
   {
    "company": "MongoDB",
@@ -2174,7 +2192,7 @@
    "company": "Stripe",
    "title": "Legal Entity Controller",
    "location": "Bangalore",
-   "url": "https://stripe.com/jobs/search?gh_jid=6209187",
+   "url": "https://stripe.com/jobs/search?gh_jid=8364864",
    "level": "Check experience",
    "category": "Business",
    "city": "Bengaluru"
@@ -2232,6 +2250,15 @@
    "level": "Check experience",
    "category": "Business",
    "city": "Mumbai"
+  },
+  {
+   "company": "Elastic",
+   "title": "Enterprise Account Executive - Digital Native",
+   "location": "Bangalore, India",
+   "url": "https://jobs.elastic.co/jobs?gh_jid=8473390&gh_jid=8473390",
+   "level": "Check experience",
+   "category": "Business",
+   "city": "Bengaluru"
   },
   {
    "company": "Elastic",
@@ -2343,15 +2370,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIN_Area Sales Manager_Siliguri (Power Tools)",
-   "location": "Siliguri, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000169196039",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
    "title": "IN_RBIN_Plant Physical Logistics and Packaging_GanP",
    "location": "Gangaikondan, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000169188759",
@@ -2379,39 +2397,12 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIN_Deputy Manager_HR Learning & Development",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168852369",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "BGSW_2026_SME_SD_Consultant",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168721378",
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "BGSW_SAP_Sr.MM_Consultant",
-   "location": "bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168721014",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIC_Senior Engineer_VM/QMC2-ChkP",
-   "location": "Pune, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168704849",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Pune"
   },
   {
    "company": "Bosch",
@@ -2433,24 +2424,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIC_Senior_Manager_ESP_BU_CTG_IN",
-   "location": "Kurli, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168584904",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "BGSW_SAP_Sr.FICO_Consultant",
-   "location": "hosur road bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168491414",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "ECT2_Embedded-IoT-TestEngineer_Kadi",
    "location": "pune, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168462029",
@@ -2460,39 +2433,12 @@
   },
   {
    "company": "Bosch",
-   "title": "ECT2_TestAutomation_8+years_",
-   "location": "bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168460795",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "MES Application Engineer-ECF2",
    "location": "bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168461099",
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "AWS SaaS Dev_Java_6 to 9yrs_RA",
-   "location": "hosur road bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168459854",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIC_Front_Line_Manager_Production_VDS",
-   "location": "Nanekarwadi, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000168459739",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
   },
   {
    "company": "Bosch",
@@ -2640,15 +2586,6 @@
   },
   {
    "company": "Bosch",
-   "title": "ITS_Associate_IT Support",
-   "location": "bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167363699",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "iOS Developer_EPT",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167360549",
@@ -2673,15 +2610,6 @@
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIC_Sr. Engr/ Asst. Manager_ChkP/LOP1.1",
-   "location": "Nanekarwadi, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167358439",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
   },
   {
    "company": "Bosch",
@@ -2712,30 +2640,12 @@
   },
   {
    "company": "Bosch",
-   "title": "C++_Tech Lead_EBH",
-   "location": "hosur road bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167115248",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "Emb_C++_Linux_ Developer_EBH",
    "location": "hosur road bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167114330",
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIN_Senior Engineer - Fire Safety Officer_NaP/HSE",
-   "location": "Nashik, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167100069",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Other or remote"
   },
   {
    "company": "Bosch",
@@ -2793,38 +2703,11 @@
   },
   {
    "company": "Bosch",
-   "title": "In_RBIN_Dy. Mgr./Manager_HR Business Partner_BidP1/HRL2",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167085089",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "IT_Architecture_SME_Ban",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167085049",
    "level": "Check experience",
    "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "Platform_Solution_Architect_Ban",
-   "location": "bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167083899",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIN_Senior Manager_Operations and engineering MOEx_BidP1/MOE12",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000167012129",
-   "level": "Check experience",
-   "category": "Business",
    "city": "Bengaluru"
   },
   {
@@ -2862,15 +2745,6 @@
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIC_Senior Engineer_FLM_ChkP/MFO2.1",
-   "location": "Kurli, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000166875770",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Other or remote"
   },
   {
    "company": "Bosch",
@@ -2916,24 +2790,6 @@
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_Bosch Rexroth India_Executive/Assistant Manager_Manufacturing",
-   "location": "Sanand, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000166424169",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_Bosch Rexroth India_Executive / Assistant Manager_Manufacturing, Operations & Engineering",
-   "location": "Sanand, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000166423489",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Other or remote"
   },
   {
    "company": "Bosch",
@@ -3012,15 +2868,6 @@
    "title": "Microsoft Fabric Platform Administrator",
    "location": "bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000165700455",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBAI_Deputy Manger/Manager_Outbound Logistics_IN",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000165692899",
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
@@ -3171,15 +3018,6 @@
   },
   {
    "company": "Bosch",
-   "title": "BGSW_2026_SAP_HCM_SuccessFactors_Solution_Expert",
-   "location": "bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164984959",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "Feature Owner for Functions",
    "location": "bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164981140",
@@ -3252,15 +3090,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIN_Deputy Manager_Sales Quality Warranty",
-   "location": "Chennai, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164268719",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Chennai"
-  },
-  {
-   "company": "Bosch",
    "title": "Outsystems",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164267369",
@@ -3288,27 +3117,9 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBAI_Senior Engineer/Mechanical Maintenance Engineer (Final Assembly_Charcon)",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164222939",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "eAxle engineering order management",
    "location": "Bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164214437",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "Deputy manager_eAxle EMC & HV safety engineer",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000164164169",
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
@@ -3342,29 +3153,11 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIC_Assistant Manager_SAP Support and Co-ordination",
-   "location": "Pune, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163894719",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Pune"
-  },
-  {
-   "company": "Bosch",
    "title": "Power BI",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163858979",
    "level": "Check experience",
    "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBAI_Senior Engineer/Line PLC and Controls Specialist",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163835209",
-   "level": "Check experience",
-   "category": "Software",
    "city": "Bengaluru"
   },
   {
@@ -3423,39 +3216,12 @@
   },
   {
    "company": "Bosch",
-   "title": "Assistant Manager_eAxle validation engineer",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163383529",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "Public Cloud Migration/Build Specialist",
    "location": "telengana, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163380754",
    "level": "Check experience",
    "category": "Other",
    "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIN_Sr Engineer_Front Line Manager_Manufacturing_NaP/MFN2",
-   "location": "Nashik, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163292039",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "Deputy Manager_eAxle System engineer_Thermal system",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000163283149",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
   },
   {
    "company": "Bosch",
@@ -3522,30 +3288,12 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIC_Sr.Engineer_ for measurement of NPD Parts.",
-   "location": "Pune, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162676810",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Pune"
-  },
-  {
-   "company": "Bosch",
    "title": "IN_Bosch Rexroth India_Application Engineer_Weld Control Systems_Pune",
    "location": "Pune, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162665174",
    "level": "Check experience",
    "category": "Software",
    "city": "Pune"
-  },
-  {
-   "company": "Bosch",
-   "title": "Embedded_Software_Architect(Cntrl)_ECT",
-   "location": "hosur road bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162664319",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
   },
   {
    "company": "Bosch",
@@ -3599,24 +3347,6 @@
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162432498",
    "level": "Check experience",
    "category": "Product",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "Deputy Manager_eAxle validation engineer",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162268644",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "Deputy Manager_eAxle analysis engineer",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162267979",
-   "level": "Check experience",
-   "category": "Software",
    "city": "Bengaluru"
   },
   {
@@ -3765,15 +3495,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_Bosch Rexorth India_Manager_Service Sales_Bangalore/Chennai",
-   "location": "Bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000161424929",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "HMI Developer - EPS1",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000161220364",
@@ -3789,15 +3510,6 @@
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "Embedded_IoT_Architect_ECT",
-   "location": "coimbatore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000160852888",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
   },
   {
    "company": "Bosch",
@@ -3882,30 +3594,12 @@
   },
   {
    "company": "Bosch",
-   "title": "BGSW_2026_PTC_Workgroup_Manager",
-   "location": "pune, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000160601518",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Pune"
-  },
-  {
-   "company": "Bosch",
    "title": "BGSW_2026_Solidworks_Process management",
    "location": "pune, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000160601208",
    "level": "Check experience",
    "category": "Other",
    "city": "Pune"
-  },
-  {
-   "company": "Bosch",
-   "title": "Team Lead_Cloud_Platform_services",
-   "location": "coimbatore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000160578128",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
   },
   {
    "company": "Bosch",
@@ -3948,15 +3642,6 @@
    "title": "IN_RBAI_Maintenance Engineer_Charcon_Mechanical",
    "location": "Bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000159789307",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBAI_Senior Engineer - Maintenance Shift Leader (Charcon)",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000159790751",
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
@@ -4008,24 +3693,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIC_Sr.Engineer/Asst Manager_Elelctronics/Electrical Maintenance (Machine shop)_IN",
-   "location": "Kurli, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000158662442",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "2026_MS_EMT1_VM_Senior VS Code Extension Developer (TypeScript | DevOps | CI/CD | Kubernetes)",
-   "location": "bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000158593709",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "Software Development Engineer",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000158499259",
@@ -4050,15 +3717,6 @@
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_Bosch Rexroth India_Executive / Assitstant Manager_Sales (Electric Drive and Controls)",
-   "location": "Delhi, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000158290639",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Delhi NCR"
   },
   {
    "company": "Bosch",
@@ -4179,15 +3837,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBAI_Senior Process Engineer Pick and Place",
-   "location": "Bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000155907509",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "IN_Bosch Rexroth India _ Field Service Engineer/ Executive(Hydraulic System)_Ahmedabad",
    "location": "Ahmedabad, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000155905259",
@@ -4260,24 +3909,6 @@
   },
   {
    "company": "Bosch",
-   "title": "Embedded_Project_System_Architect",
-   "location": "coimbatore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000154935968",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_ETAS_Cybersecurity Manager_IN",
-   "location": "Pune, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000154688447",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Pune"
-  },
-  {
-   "company": "Bosch",
    "title": "ECUPjM for Powertrain Projects",
    "location": "bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000154669038",
@@ -4302,15 +3933,6 @@
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "In_Bosch Rexroth India_ Sales Engineer/ Astt. Manager_Pune",
-   "location": "Pune, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000154665319",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Pune"
   },
   {
    "company": "Bosch",
@@ -4413,15 +4035,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_Bosch Rexroth India_Executive / Assistant Manager_Material Planner (Imports)",
-   "location": "Sanand, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000153419649",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
    "title": "IN_RBAI_Process owner_Milling and Plasma cleaning process",
    "location": "Bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000153374499",
@@ -4491,15 +4104,6 @@
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBIC_Sr.Engineer/Asst.Manager_Design Engineer_ Mechanical for New Braking System",
-   "location": "Pune, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000152124768",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Pune"
   },
   {
    "company": "Bosch",
@@ -4611,15 +4215,6 @@
   },
   {
    "company": "Bosch",
-   "title": "DevSecOps Expert_MPIN",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000145416429",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
    "title": "MES Application Engineer",
    "location": "Bengaluru, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000145185264",
@@ -4656,15 +4251,6 @@
   },
   {
    "company": "Bosch",
-   "title": "Embedded_Software_Architect(Gateway)_ECT",
-   "location": "coimbatore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000143513848",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
    "title": "Embedded_Linux_Developer_JCIH_ECT",
    "location": "coimbatore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000143513618",
@@ -4688,33 +4274,6 @@
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000143436818",
    "level": "Check experience",
    "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "BGSW_2026_Sr.SAP_EWM-MFS_Consultant",
-   "location": "bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000143056213",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_Bosch Rexroth India_Executive / Assistant Manager_Process Planner (Assembly & Testing)",
-   "location": "Sanand, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000141867379",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBAI_EMS Acquisition & Customer Project Manager_IN",
-   "location": "Bengaluru, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000141638630",
-   "level": "Check experience",
-   "category": "Business",
    "city": "Bengaluru"
   },
   {
@@ -4827,15 +4386,6 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_RBIN_Senior Manager_Employee Relations and Industrial Relations_NaP/HRL1",
-   "location": "Nashik, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000138778949",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
    "title": "IN_Bosch Rexroth India_Engineer / Executive (Design)_Ahmedabad",
    "location": "Ahmedabad, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000137043049",
@@ -4859,15 +4409,6 @@
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000136780819",
    "level": "Check experience",
    "category": "Software",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_RBAI_Relocation_Project_Manager/Value_Stream_Manager_IN",
-   "location": "Padapai, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000136164149",
-   "level": "Check experience",
-   "category": "Other",
    "city": "Other or remote"
   },
   {
@@ -4899,27 +4440,9 @@
   },
   {
    "company": "Bosch",
-   "title": "IN_Bosch Rexroth India_Graduate Management Traninee_Engineering & Application",
-   "location": "Sanand, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000135641599",
-   "level": "Check experience",
-   "category": "Software",
-   "city": "Other or remote"
-  },
-  {
-   "company": "Bosch",
    "title": "Design Specialist for Li Ion Battery Application",
    "location": "bangalore, India",
    "url": "https://jobs.smartrecruiters.com/BoschGroup/744000133262659",
-   "level": "Check experience",
-   "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "Bosch",
-   "title": "IN_MIVIN_Manager - Purchasing Template _IN",
-   "location": "Bangalore, India",
-   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000112149682",
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
