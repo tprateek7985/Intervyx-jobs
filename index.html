@@ -62,6 +62,7 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 <button data-level="Internship" aria-pressed="false">Internships only</button>
 <button data-level="Fresher" aria-pressed="false">Fresher jobs only</button>
 <button data-level="Experienced" aria-pressed="false">Experienced</button>
+<button data-level="Not stated" aria-pressed="false">Experience not stated</button>
 <button data-level="saved" aria-pressed="false">★ Saved</button>
 </div>
 <div class="row">
@@ -88,7 +89,7 @@ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className
 function row(j){
   const r=el("div","job"),info=el("div");
   const meta=el("div","meta",cap(j.location)+" ");
-  if(j.level)meta.append(el("span","tag "+(j.level==="Internship"||j.level==="Fresher"?"green":j.level==="Experienced"?"blue":""),j.level));
+  if(j.level)meta.append(el("span","tag "+(j.level==="Internship"||j.level==="Fresher"?"green":j.level==="Experienced"?"blue":""),j.level==="Not stated"?"Experience not stated":j.level==="Experienced"&&j.years?j.years+"+ years":j.level));
   info.append(el("strong","",clean(j.title)),meta);
   const star=el("button","star");
   const paint=()=>{const on=saved.has(j.url);star.textContent=on?"★":"☆";star.setAttribute("aria-label",on?"Remove saved job":"Save job")};
@@ -132,9 +133,10 @@ function group(name,list){
 const HELP={
   "":"Every job listed here, including ones that may need experience. Senior and manager roles are not listed.",
   students:"Internships and fresher jobs together.",
-  Internship:"Titles that say Intern or Internship. Usually for current students or recent graduates.",
-  Fresher:"Titles that say Fresher, Trainee, Graduate, Apprentice, Entry level, Campus or University.",
-  Experienced:"Junior roles and roles whose title does not state a level. Many need experience, but some may accept freshers, so read the job description.",
+  Internship:"Roles with Intern or Internship in the title.",
+  Fresher:"Roles that ask for no prior experience, or are titled Fresher, Trainee, Graduate, Apprentice or similar.",
+  Experienced:"Roles that ask for at least 1 year of experience.",
+  "Not stated":"We could not find an experience requirement. Read the job description to see if freshers can apply.",
   saved:"Jobs you have starred on this device and browser."
 };
 function show(){
@@ -155,11 +157,12 @@ $("tabs").addEventListener("click",e=>{
 });
 fetch("jobs.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   jobs=d.jobs;
+  // jobs saved by an older updater have old level names
   jobs.forEach(j=>{
-    if(j.level==="Early career"||j.level==="Check experience")j.level="Experienced";
-    if(j.level==="Intern or fresher")j.level=/\bintern(ship)?\b/i.test(j.title.replace(/_/g," "))?"Internship":"Fresher";
+    if(["Internship","Fresher","Experienced","Not stated"].includes(j.level))return;
+    const t=j.title.replace(/_/g," ");
+    j.level=/\bintern(ship)?\b/i.test(t)?"Internship":j.level==="Intern or fresher"?"Fresher":"Not stated";
   });
-  if(d.updated)checked=", last checked "+new Date(d.updated).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
   keys.forEach(k=>[...new Set(jobs.map(j=>j[k]).filter(Boolean))].sort().forEach(v=>$(k).add(new Option(v,v))));
   show();
 }).catch(()=>$("status").textContent="Jobs could not load. Please refresh later.");
