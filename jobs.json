@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-30T09:16:57.302008+00:00",
+ "updated": "2026-12-30T09:59:02.854853+00:00",
  "jobs": [
   {
    "company": "Rubrik",
    "title": "Product Management Intern",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
+   "url": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
    "level": "Intern or fresher",
    "category": "Product",
    "city": "Bengaluru"
@@ -247,20 +247,20 @@
   {
    "company": "MongoDB",
    "title": "Associate Technical Services Engineer, Cloud",
-   "location": "Bengaluru",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511249",
-   "level": "Early career",
-   "category": "Software",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Associate Technical Services Engineer, Cloud",
    "location": "Gurugram",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
    "level": "Early career",
    "category": "Software",
    "city": "Delhi NCR"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Associate Technical Services Engineer, Cloud",
+   "location": "Bengaluru",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511249",
+   "level": "Early career",
+   "category": "Software",
+   "city": "Bengaluru"
   },
   {
    "company": "MongoDB",
@@ -661,8 +661,8 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND; Mohali, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
@@ -670,8 +670,8 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
+   "location": "Bangalore, IND; Mohali, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
    "level": "Check experience",
    "category": "Other",
    "city": "Bengaluru"
@@ -1301,7 +1301,7 @@
    "company": "HighRadius",
    "title": "Functional Consultant (M&A)",
    "location": "Hyderabad, Telangana, India",
-   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732917003",
+   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732931003",
    "level": "Check experience",
    "category": "Other",
    "city": "Hyderabad"
@@ -1364,7 +1364,7 @@
    "company": "Twilio",
    "title": "Technical Support Engineer 2",
    "location": "Remote - India",
-   "url": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
+   "url": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
    "level": "Check experience",
    "category": "Software",
    "city": "Other or remote"
@@ -1811,6 +1811,15 @@
    "city": "Bengaluru"
   },
   {
+   "company": "Sarvam AI",
+   "title": "Software Development Engineer 3, Enterprise Platform",
+   "location": "Bengaluru",
+   "url": "https://jobs.ashbyhq.com/sarvam/3311324f-d48a-44f1-9993-d26d837d43f8",
+   "level": "Check experience",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
    "company": "Swiggy",
    "title": "Legal Counsel I",
    "location": "Bengaluru, India",
@@ -1858,20 +1867,20 @@
   {
    "company": "MongoDB",
    "title": "Account Development Representative",
-   "location": "Bengaluru",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318466",
-   "level": "Check experience",
-   "category": "Business",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Account Development Representative",
    "location": "Gurugram",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=7318558",
    "level": "Check experience",
    "category": "Business",
    "city": "Delhi NCR"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Account Development Representative",
+   "location": "Bengaluru",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318466",
+   "level": "Check experience",
+   "category": "Business",
+   "city": "Bengaluru"
   },
   {
    "company": "MongoDB",
@@ -1975,8 +1984,8 @@
   {
    "company": "MongoDB",
    "title": "Technical Services Engineer",
-   "location": "Bengaluru; Gurugram",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=8431899",
+   "location": "Bengaluru",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8445058",
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
@@ -1984,8 +1993,8 @@
   {
    "company": "MongoDB",
    "title": "Technical Services Engineer",
-   "location": "Bengaluru",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=8445058",
+   "location": "Bengaluru; Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8431899",
    "level": "Check experience",
    "category": "Software",
    "city": "Bengaluru"
@@ -2165,7 +2174,7 @@
    "company": "Stripe",
    "title": "Legal Entity Controller",
    "location": "Bangalore",
-   "url": "https://stripe.com/jobs/search?gh_jid=8364864",
+   "url": "https://stripe.com/jobs/search?gh_jid=6209187",
    "level": "Check experience",
    "category": "Business",
    "city": "Bengaluru"
