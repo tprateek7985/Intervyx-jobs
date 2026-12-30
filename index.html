@@ -57,6 +57,7 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 <h1>Find your first job</h1>
 <p class="sub">Internships and early-career openings in India</p>
 <div class="row" id="tabs">
+<button data-level="" aria-pressed="false">All jobs</button>
 <button data-level="students" aria-pressed="true">For students</button>
 <button data-level="Intern or fresher" aria-pressed="false">Internships and fresher</button>
 <button data-level="Early career" aria-pressed="false">Early career</button>
@@ -128,7 +129,7 @@ function group(name,list){
   return d;
 }
 function show(){
-  const found=jobs.filter(j=>(level==="students"?j.level!=="Check experience":level==="saved"?saved.has(j.url):j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
+  const found=jobs.filter(j=>(level==="students"?j.level!=="Check experience":level==="saved"?saved.has(j.url):!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
   const groups={};
   found.forEach(j=>(groups[j.company]=groups[j.company]||[]).push(j));
   const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
