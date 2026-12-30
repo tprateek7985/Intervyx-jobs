@@ -28,6 +28,7 @@ a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(-
 <h1>Internships and fresher jobs in India</h1>
 <input id="q" type="search" aria-label="Search jobs" placeholder="Search by role, company or city">
 <div class="filters">
+<select id="company" aria-label="Company"><option value="">All companies</option></select>
 <select id="category" aria-label="Category"><option value="">All categories</option></select>
 <select id="city" aria-label="City"><option value="">All cities</option></select>
 <select id="level" aria-label="Level"><option value="">All levels</option></select>
@@ -42,7 +43,7 @@ a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(-
 <p><small>Never pay anyone for a job or interview.</small></p>
 </main>
 <script>
-let jobs=[];const $=id=>document.getElementById(id),keys=["category","city","level"];
+let jobs=[];const $=id=>document.getElementById(id),keys=["company","category","city","level"];
 function show(){
   const q=$("q").value.toLowerCase();
   const found=jobs.filter(j=>(j.title+j.company+j.location).toLowerCase().includes(q)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
