@@ -39,16 +39,28 @@ details.card[open]{grid-column:1/-1}
 .job{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line);margin-top:12px}
 .job>div{flex:1 1 220px}
 .dir{padding:12px 16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+main{max-width:900px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align:center}
+.row{justify-content:center}
+#list{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.card{transition:border-color .15s}
+.tag{margin-left:6px;white-space:nowrap}
+.tag.green{background:#4ade8026;color:#86efac}.tag.blue{background:#60a5fa26;color:#93c5fd}
+.job a.btn{padding:7px 14px;font-size:.9rem}
+.star{padding:4px 12px;font-size:1.2rem;background:none;color:var(--orange)}
+.more{margin-top:8px;align-self:center}
+[hidden]{display:none!important}
 </style></head><body>
 <nav><span class="brand"><img src="logo.png" alt="">Intervyx</span><a class="btn" href="https://intervyx-ai.vercel.app/dashboard">Back to dashboard</a></nav>
 <main>
 <h1>Find your first job</h1>
 <p class="sub">Internships and early-career openings in India</p>
 <div class="row" id="tabs">
-<button data-level="" aria-pressed="true">All jobs</button>
+<button data-level="students" aria-pressed="true">For students</button>
 <button data-level="Intern or fresher" aria-pressed="false">Internships and fresher</button>
 <button data-level="Early career" aria-pressed="false">Early career</button>
 <button data-level="Check experience" aria-pressed="false">Other roles (check experience)</button>
+<button data-level="saved" aria-pressed="false">★ Saved</button>
 </div>
 <div class="row">
 <select id="company" aria-label="Company"><option value="">All companies</option></select>
@@ -65,28 +77,50 @@ details.card[open]{grid-column:1/-1}
 </main>
 <script>
 const $=id=>document.getElementById(id),keys=["company","category","city"];
-let jobs=[],level="",checked="";
+let jobs=[],level="students",checked="",saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem("saved")||"[]"))}catch(e){}
+const clean=t=>t.replace(/^IN_[A-Z0-9]+_/,"").replace(/\s*_\s*/g," - ").trim();
+const cap=t=>t.replace(/(^|\s)[a-z]/g,m=>m.toUpperCase());
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
 function row(j){
   const r=el("div","job"),info=el("div");
-  info.append(el("strong","",j.title),el("div","meta",[j.location,j.level].filter(Boolean).join(", ")));
-  r.append(info);
+  const meta=el("div","meta",cap(j.location)+" ");
+  if(j.level)meta.append(el("span","tag "+(j.level==="Intern or fresher"?"green":j.level==="Early career"?"blue":""),j.level));
+  info.append(el("strong","",clean(j.title)),meta);
+  const star=el("button","star");
+  const paint=()=>{const on=saved.has(j.url);star.textContent=on?"★":"☆";star.setAttribute("aria-label",on?"Remove saved job":"Save job")};
+  star.addEventListener("click",()=>{
+    saved.has(j.url)?saved.delete(j.url):saved.add(j.url);
+    try{localStorage.setItem("saved",JSON.stringify([...saved]))}catch(e){}
+    paint();
+  });
+  paint();
+  r.append(info,star);
   if(j.url.startsWith("https://")){
     const a=el("a","btn","View and apply");a.href=j.url;a.target="_blank";a.rel="noopener";r.append(a)}
   return r;
 }
+function logo(name){
+  const s=el("span","logo",name[0]);
+  s.style.background="hsl("+[...name].reduce((n,c)=>n*31+c.charCodeAt(0),7)%360+" 55% 42%)";
+  return s;
+}
 function group(name,list){
   const d=el("details","card"),s=el("summary");
-  s.append(el("span","logo",name[0]),el("strong","",name),el("span","count",list.length+(list.length>1?" jobs":" job")));
+  s.append(logo(name),el("strong","",name),el("span","count",list.length+(list.length>1?" jobs":" job")));
   d.append(s);
   // build the job rows only when the company is first opened
-  const fill=()=>{if(d.children.length===1)d.append(...list.map(row))};
+  const more=el("button","more","Show 10 more");
+  let shown=0;
+  const add=()=>{more.before(...list.slice(shown,shown+10).map(row));shown+=10;more.hidden=shown>=list.length};
+  more.addEventListener("click",add);
+  const fill=()=>{if(!shown){d.append(more);add()}};
   d.addEventListener("toggle",fill);
   if($("company").value){fill();d.open=true}
   return d;
 }
 function show(){
-  const found=jobs.filter(j=>(!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
+  const found=jobs.filter(j=>(level==="students"?j.level!=="Check experience":level==="saved"?saved.has(j.url):j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
   const groups={};
   found.forEach(j=>(groups[j.company]=groups[j.company]||[]).push(j));
   const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
