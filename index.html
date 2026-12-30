@@ -50,6 +50,7 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 .star{padding:4px 12px;font-size:1.2rem;background:none;color:var(--orange)}
 .more{margin-top:8px;align-self:center}
 [hidden]{display:none!important}
+.logo{flex:none}.logo img{width:28px;height:28px;object-fit:contain}
 </style></head><body>
 <nav><span class="brand"><img src="logo.png" alt="">Intervyx</span><a class="btn" href="https://intervyx-ai.vercel.app/dashboard">Back to dashboard</a></nav>
 <main>
@@ -100,9 +101,16 @@ function row(j){
     const a=el("a","btn","View and apply");a.href=j.url;a.target="_blank";a.rel="noopener";r.append(a)}
   return r;
 }
+const SITES={"Razorpay":"razorpay.com","InMobi":"inmobi.com","Rubrik":"rubrik.com","Okta":"okta.com","Zscaler":"zscaler.com","Meesho":"meesho.com","CRED":"cred.club","Paytm":"paytm.com","Atlan":"atlan.com","Netskope":"netskope.com","HighRadius":"highradius.com","Twilio":"twilio.com","Pure Storage":"purestorage.com","Zeta":"zeta.tech","Mindtickle":"mindtickle.com","FamPay":"fampay.in","Sarvam AI":"sarvam.ai","Swiggy":"swiggy.com","Freshworks":"freshworks.com","MongoDB":"mongodb.com","Databricks":"databricks.com","Cloudflare":"cloudflare.com","Stripe":"stripe.com","Elastic":"elastic.co","GitLab":"gitlab.com","Coinbase":"coinbase.com","Airbnb":"airbnb.com","Samsara":"samsara.com","Groww":"groww.in","Visa":"visa.com","ServiceNow":"servicenow.com","Bosch":"bosch.com","Western Digital":"westerndigital.com","TCS":"tcs.com","Infosys":"infosys.com","HCLTech":"hcltech.com","Tech Mahindra":"techmahindra.com","Accenture":"accenture.com","Cognizant":"cognizant.com","Wipro":"wipro.com","LTIMindtree":"ltm.com","Google":"google.com","Microsoft":"microsoft.com","Amazon":"amazon.com","Apple":"apple.com"};
 function logo(name){
   const s=el("span","logo",name[0]);
   s.style.background="hsl("+[...name].reduce((n,c)=>n*31+c.charCodeAt(0),7)%360+" 55% 42%)";
+  if(SITES[name]){
+    const i=el("img");i.alt="";i.loading="lazy";
+    i.onload=()=>{s.textContent="";s.style.background="#fff";s.append(i)};
+    i.src="https://www.google.com/s2/favicons?sz=64&domain="+SITES[name];
+    i.loading="eager";
+  }
   return s;
 }
 function group(name,list){
