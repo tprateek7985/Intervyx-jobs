@@ -128,13 +128,26 @@ def search(company, key):
         raise PermissionError(" | ".join(errors))
     return data["jobs"] if isinstance(data, dict) else data
 
+# Only official company sites and major job portals are shown to students
+OFFICIAL = ["tcs.com", "tcsapps.com", "infosys.com", "hcltech.com", "techmahindra.com", "accenture.com", "cognizant.com",
+            "wipro.com", "ltimindtree.com", "ltm.com", "google.com", "microsoft.com", "amazon.jobs", "apple.com"]
+PORTALS = ["linkedin.com", "naukri.com", "indeed.com", "internshala.com", "unstop.com", "foundit.in", "glassdoor.co.in", "glassdoor.com"]
+
+def on(url, domains):
+    parts = urllib.parse.urlsplit(url)
+    host = parts.hostname or ""
+    return parts.scheme == "https" and any(host == d or host.endswith("." + d) for d in domains)
+
+def safe_link(urls):
+    return next((u for domains in (OFFICIAL, PORTALS) for u in urls if on(u, domains)), None)
+
 def pick(company, rows):
     jobs = []
     for r in rows:
         title, place = r.get("job_title") or "", f"{r.get('job_city') or ''}, India"
-        direct = [o["apply_link"] for o in r.get("apply_options") or [] if o.get("is_direct")]
-        url = direct[0] if direct else r.get("job_apply_link") or ""
-        if re.search(BIG[company], r.get("employer_name") or "", re.I) and wanted(title, place) and url.startswith("https://"):
+        url = safe_link([o.get("apply_link") or "" for o in r.get("apply_options") or []]
+                        + [r.get("job_apply_link") or ""])
+        if re.search(BIG[company], r.get("employer_name") or "", re.I) and wanted(title, place) and url:
             jobs.append({"company": company, "title": title, "location": place.strip(", "), "url": url})
     return jobs
 
@@ -164,7 +177,7 @@ def big_companies():
             state.update(last=now, turn=(state["turn"] + PER_DAY) % len(names))
             with open("big.json", "w", encoding="utf-8") as f:
                 json.dump(state, f, indent=1)
-    return [j for found in state["jobs"].values() for j in found]
+    return [j for found in state["jobs"].values() for j in found if safe_link([j["url"]])]
 
 def main():
     try:
