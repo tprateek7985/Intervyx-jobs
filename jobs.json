@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T02:13:50.377146+00:00",
+ "updated": "2026-12-31T03:04:53.796651+00:00",
  "jobs": [
   {
    "company": "Rubrik",
@@ -522,16 +522,6 @@
    "city": "Hyderabad"
   },
   {
-   "company": "Twilio",
-   "title": "Technical Support Engineer 2",
-   "location": "Remote - India",
-   "url": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
-   "years": null,
-   "level": "Not stated",
-   "category": "Software",
-   "city": "Other or remote"
-  },
-  {
    "company": "Pure Storage",
    "title": "Buyer",
    "location": "Bangalore, India",
@@ -824,22 +814,22 @@
   {
    "company": "MongoDB",
    "title": "Account Development Representative",
-   "location": "Bengaluru",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318466",
-   "years": null,
-   "level": "Not stated",
-   "category": "Business",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Account Development Representative",
    "location": "Gurugram",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=7318558",
    "years": null,
    "level": "Not stated",
    "category": "Business",
    "city": "Delhi NCR"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Account Development Representative",
+   "location": "Bengaluru",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318466",
+   "years": null,
+   "level": "Not stated",
+   "category": "Business",
+   "city": "Bengaluru"
   },
   {
    "company": "MongoDB",
@@ -1234,9 +1224,9 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
-   "years": 5,
+   "location": "Bangalore, IND; Mohali, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
+   "years": 6,
    "level": "Experienced",
    "category": "Other",
    "city": "Bengaluru"
@@ -1244,9 +1234,9 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND; Mohali, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
-   "years": 6,
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
+   "years": 5,
    "level": "Experienced",
    "category": "Other",
    "city": "Bengaluru"
@@ -1835,7 +1825,7 @@
    "company": "HighRadius",
    "title": "Functional Consultant (M&A)",
    "location": "Hyderabad, Telangana, India",
-   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732917003",
+   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732931003",
    "years": 2,
    "level": "Experienced",
    "category": "Other",
@@ -1899,6 +1889,16 @@
    "years": 1,
    "level": "Experienced",
    "category": "Business",
+   "city": "Other or remote"
+  },
+  {
+   "company": "Twilio",
+   "title": "Technical Support Engineer 2",
+   "location": "Remote - India",
+   "url": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
+   "years": 2,
+   "level": "Experienced",
+   "category": "Software",
    "city": "Other or remote"
   },
   {
@@ -2515,8 +2515,8 @@
    "company": "Stripe",
    "title": "Legal Entity Controller",
    "location": "Bangalore",
-   "url": "https://stripe.com/jobs/search?gh_jid=8364864",
-   "years": 3,
+   "url": "https://stripe.com/jobs/search?gh_jid=6209187",
+   "years": 9,
    "level": "Experienced",
    "category": "Business",
    "city": "Bengaluru"
