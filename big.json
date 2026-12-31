@@ -1,6 +1,6 @@
 {
- "last": 1798609012.442486,
- "turn": 6,
+ "last": 1798693749.340828,
+ "turn": 0,
  "jobs": {
   "TCS": [],
   "Infosys": [
@@ -21,6 +21,27 @@
   ],
   "Tech Mahindra": [],
   "Accenture": [],
-  "Cognizant": []
+  "Cognizant": [],
+  "Wipro": [],
+  "LTIMindtree": [],
+  "Google": [],
+  "Microsoft": [],
+  "Amazon": [
+   {
+    "company": "Amazon",
+    "title": "SDE I Intern, Amazon University Talent Acquisition",
+    "location": "Chennai, India",
+    "url": "https://in.linkedin.com/jobs/view/sde-i-intern-amazon-university-talent-acquisition-at-amazon-4502223194",
+    "years": null
+   },
+   {
+    "company": "Amazon",
+    "title": "SDE I Intern, Amazon University Talent Acquisition",
+    "location": "Secunderabad, India",
+    "url": "https://www.foundit.in/job/sde-i-intern-amazon-university-talent-acquisition-amazon-asin-hyderabad-secunderabad-telangana-70298517",
+    "years": null
+   }
+  ],
+  "Apple": []
  }
 }
