@@ -47,7 +47,6 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 .tag{margin-left:6px;white-space:nowrap}
 .tag.green{background:#4ade8026;color:#86efac}.tag.blue{background:#60a5fa26;color:#93c5fd}
 .job a.btn{padding:7px 14px;font-size:.9rem}
-.star{padding:4px 12px;font-size:1.2rem;background:none;color:var(--orange)}
 .more{margin-top:8px;align-self:center}
 [hidden]{display:none!important}
 .logo{flex:none}.logo img{width:28px;height:28px;object-fit:contain}
@@ -57,13 +56,11 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 <h1>Find your first job</h1>
 <p class="sub">Internships, fresher and experienced openings in India</p>
 <div class="row" id="tabs">
-<button data-level="" aria-pressed="false">All jobs</button>
-<button data-level="students" aria-pressed="true">Internships and fresher</button>
+<button data-level="" aria-pressed="true">All</button>
 <button data-level="Internship" aria-pressed="false">Internships only</button>
-<button data-level="Fresher" aria-pressed="false">Fresher jobs only</button>
+<button data-level="Fresher" aria-pressed="false">Freshers only</button>
 <button data-level="Experienced" aria-pressed="false">Experienced</button>
-<button data-level="Not stated" aria-pressed="false">Experience not stated</button>
-<button data-level="saved" aria-pressed="false">★ Saved</button>
+<button data-level="Not stated" aria-pressed="false">Other</button>
 </div>
 <div class="row">
 <select id="company" aria-label="Company"><option value="">All companies</option></select>
@@ -81,8 +78,7 @@ h1{font-size:clamp(1.8rem,5vw,2.6rem);text-align:center}p.sub,#status{text-align
 </main>
 <script>
 const $=id=>document.getElementById(id),keys=["company","category","city"];
-let jobs=[],level="students",checked="",saved=new Set();
-try{saved=new Set(JSON.parse(localStorage.getItem("saved")||"[]"))}catch(e){}
+let jobs=[],level="",checked="";
 const clean=t=>t.replace(/^IN_[A-Z0-9]+_/,"").replace(/\s*_\s*/g," - ").trim();
 const cap=t=>t.replace(/(^|\s)[a-z]/g,m=>m.toUpperCase());
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
@@ -91,15 +87,7 @@ function row(j){
   const meta=el("div","meta",cap(j.location)+" ");
   if(j.level)meta.append(el("span","tag "+(j.level==="Internship"||j.level==="Fresher"?"green":j.level==="Experienced"?"blue":""),j.level==="Not stated"?"Experience not stated":j.level==="Experienced"&&j.years?j.years+"+ years":j.level));
   info.append(el("strong","",clean(j.title)),meta);
-  const star=el("button","star");
-  const paint=()=>{const on=saved.has(j.url);star.textContent=on?"★":"☆";star.setAttribute("aria-label",on?"Remove saved job":"Save job")};
-  star.addEventListener("click",()=>{
-    saved.has(j.url)?saved.delete(j.url):saved.add(j.url);
-    try{localStorage.setItem("saved",JSON.stringify([...saved]))}catch(e){}
-    paint();
-  });
-  paint();
-  r.append(info,star);
+  r.append(info);
   if(j.url.startsWith("https://")){
     const a=el("a","btn","View and apply");a.href=j.url;a.target="_blank";a.rel="noopener";r.append(a)}
   return r;
@@ -132,16 +120,14 @@ function group(name,list){
 }
 const HELP={
   "":"Every job listed here, including ones that may need experience. Senior and manager roles are not listed.",
-  students:"Internships and fresher jobs together.",
   Internship:"Roles with Intern or Internship in the title.",
   Fresher:"Roles that ask for no prior experience, or are titled Fresher, Trainee, Graduate, Apprentice or similar.",
   Experienced:"Roles that ask for at least 1 year of experience.",
-  "Not stated":"We could not find an experience requirement. Read the job description to see if freshers can apply.",
-  saved:"Jobs you have starred on this device and browser."
+  "Not stated":"Other roles: we could not find an experience requirement. Read the job description to see if freshers can apply.",
 };
 function show(){
-  $("help").textContent=HELP[level]+(level==="saved"?"":" Always check eligibility before applying.");
-  const found=jobs.filter(j=>(level==="students"?["Internship","Fresher"].includes(j.level):level==="saved"?saved.has(j.url):!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
+  $("help").textContent=HELP[level]+" Always check eligibility before applying.";
+  const found=jobs.filter(j=>(!level||j.level===level)&&keys.every(k=>!$(k).value||j[k]===$(k).value));
   const groups={};
   found.forEach(j=>(groups[j.company]=groups[j.company]||[]).push(j));
   const names=Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
