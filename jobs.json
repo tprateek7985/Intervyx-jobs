@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-31T01:16:07.272027+00:00",
+ "updated": "2026-12-31T02:13:50.377146+00:00",
  "jobs": [
   {
    "company": "Rubrik",
    "title": "Product Management Intern",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
+   "url": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
    "years": null,
    "level": "Internship",
    "category": "Product",
@@ -859,16 +859,6 @@
    "years": null,
    "level": "Not stated",
    "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Technical Services Engineer",
-   "location": "Bengaluru",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=8007613",
-   "years": null,
-   "level": "Not stated",
-   "category": "Software",
    "city": "Bengaluru"
   },
   {
@@ -2310,6 +2300,16 @@
    "level": "Experienced",
    "category": "HR",
    "city": "Delhi NCR"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Technical Services Engineer",
+   "location": "Bengaluru",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8445058",
+   "years": 5,
+   "level": "Experienced",
+   "category": "Software",
+   "city": "Bengaluru"
   },
   {
    "company": "MongoDB",
