@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T07:28:09.631424+00:00",
+ "updated": "2026-12-31T09:00:52.073790+00:00",
  "jobs": [
   {
    "company": "Rubrik",
@@ -170,6 +170,16 @@
    "level": "Fresher",
    "category": "Other",
    "city": "Delhi NCR"
+  },
+  {
+   "company": "Swiggy",
+   "title": "Captain 2 Trip Assist",
+   "location": "Bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/Swiggy/6000000001676509",
+   "years": 0,
+   "level": "Fresher",
+   "category": "Other",
+   "city": "Bengaluru"
   },
   {
    "company": "Stripe",
