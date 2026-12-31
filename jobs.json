@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:00:52.073790+00:00",
+ "updated": "2026-12-31T09:59:55.019517+00:00",
  "jobs": [
   {
    "company": "Rubrik",
@@ -170,6 +170,16 @@
    "level": "Fresher",
    "category": "Other",
    "city": "Delhi NCR"
+  },
+  {
+   "company": "Swiggy",
+   "title": "Captain 2 - Trip Assist",
+   "location": "Bengaluru, India",
+   "url": "https://jobs.smartrecruiters.com/Swiggy/6000000001676565",
+   "years": 0,
+   "level": "Fresher",
+   "category": "Other",
+   "city": "Bengaluru"
   },
   {
    "company": "Swiggy",
@@ -2680,6 +2690,16 @@
    "level": "Experienced",
    "category": "Other",
    "city": "Bengaluru"
+  },
+  {
+   "company": "Bosch",
+   "title": "Group Leader of  Technical Support and Services",
+   "location": "Kanchipuram, India",
+   "url": "https://jobs.smartrecruiters.com/BoschGroup/744000169502229",
+   "years": 3,
+   "level": "Experienced",
+   "category": "Other",
+   "city": "Other or remote"
   },
   {
    "company": "Bosch",
