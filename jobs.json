@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:52:36.253075+00:00",
+ "updated": "2027-01-01T21:47:42.000584+00:00",
  "jobs": [
   {
    "company": "Rubrik",
@@ -2604,9 +2604,9 @@
   {
    "company": "Stripe",
    "title": "SDC Recruiter",
-   "location": "Bengaluru",
-   "url": "https://stripe.com/jobs/search?gh_jid=8237526",
-   "years": 8,
+   "location": "Bangalore",
+   "url": "https://stripe.com/jobs/search?gh_jid=8288879",
+   "years": 4,
    "level": "Experienced",
    "category": "HR",
    "city": "Bengaluru"
@@ -2614,9 +2614,9 @@
   {
    "company": "Stripe",
    "title": "SDC Recruiter",
-   "location": "Bangalore",
-   "url": "https://stripe.com/jobs/search?gh_jid=8288879",
-   "years": 4,
+   "location": "Bengaluru",
+   "url": "https://stripe.com/jobs/search?gh_jid=8237526",
+   "years": 8,
    "level": "Experienced",
    "category": "HR",
    "city": "Bengaluru"
