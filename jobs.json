@@ -1,11 +1,11 @@
 {
- "updated": "2027-01-01T15:58:27.888769+00:00",
+ "updated": "2027-01-01T16:56:50.127654+00:00",
  "jobs": [
   {
    "company": "Rubrik",
    "title": "Product Management Intern",
    "location": "Bangalore",
-   "url": "https://www.rubrik.com/company/careers/departments/job.8345283?gh_jid=8345283",
+   "url": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
    "years": null,
    "level": "Internship",
    "category": "Product",
@@ -582,16 +582,6 @@
    "city": "Hyderabad"
   },
   {
-   "company": "Twilio",
-   "title": "Technical Support Engineer 2",
-   "location": "Remote - India",
-   "url": "https://job-boards.greenhouse.io/twilio/jobs/8486142",
-   "years": null,
-   "level": "Not stated",
-   "category": "Software",
-   "city": "Other or remote"
-  },
-  {
    "company": "Pure Storage",
    "title": "Buyer",
    "location": "Bangalore, India",
@@ -874,22 +864,22 @@
   {
    "company": "MongoDB",
    "title": "Account Development Representative",
-   "location": "Gurugram",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318558",
-   "years": null,
-   "level": "Not stated",
-   "category": "Business",
-   "city": "Delhi NCR"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Account Development Representative",
    "location": "Bengaluru",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=7318466",
    "years": null,
    "level": "Not stated",
    "category": "Business",
    "city": "Bengaluru"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Account Development Representative",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=7318558",
+   "years": null,
+   "level": "Not stated",
+   "category": "Business",
+   "city": "Delhi NCR"
   },
   {
    "company": "MongoDB",
@@ -909,16 +899,6 @@
    "years": null,
    "level": "Not stated",
    "category": "Other",
-   "city": "Bengaluru"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Technical Services Engineer",
-   "location": "Bengaluru",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=8007613",
-   "years": null,
-   "level": "Not stated",
-   "category": "Software",
    "city": "Bengaluru"
   },
   {
@@ -1885,7 +1865,7 @@
    "company": "HighRadius",
    "title": "Functional Consultant (M&A)",
    "location": "Hyderabad, Telangana, India",
-   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732917003",
+   "url": "https://www.highradius.com/about/careers-list/?gh_jid=7732931003",
    "years": 2,
    "level": "Experienced",
    "category": "Other",
@@ -1949,6 +1929,16 @@
    "years": 1,
    "level": "Experienced",
    "category": "Business",
+   "city": "Other or remote"
+  },
+  {
+   "company": "Twilio",
+   "title": "Technical Support Engineer 2",
+   "location": "Remote - India",
+   "url": "https://job-boards.greenhouse.io/twilio/jobs/8414242",
+   "years": 2,
+   "level": "Experienced",
+   "category": "Software",
    "city": "Other or remote"
   },
   {
@@ -2244,22 +2234,22 @@
   {
    "company": "MongoDB",
    "title": "Associate Technical Services Engineer, Cloud",
-   "location": "Gurugram",
-   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
-   "years": 3,
-   "level": "Experienced",
-   "category": "Software",
-   "city": "Delhi NCR"
-  },
-  {
-   "company": "MongoDB",
-   "title": "Associate Technical Services Engineer, Cloud",
    "location": "Bengaluru",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=8511249",
    "years": 3,
    "level": "Experienced",
    "category": "Software",
    "city": "Bengaluru"
+  },
+  {
+   "company": "MongoDB",
+   "title": "Associate Technical Services Engineer, Cloud",
+   "location": "Gurugram",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8511228",
+   "years": 3,
+   "level": "Experienced",
+   "category": "Software",
+   "city": "Delhi NCR"
   },
   {
    "company": "MongoDB",
@@ -2373,6 +2363,16 @@
   },
   {
    "company": "MongoDB",
+   "title": "Technical Services Engineer",
+   "location": "Bengaluru",
+   "url": "https://www.mongodb.com/careers/job/?gh_jid=8445058",
+   "years": 5,
+   "level": "Experienced",
+   "category": "Software",
+   "city": "Bengaluru"
+  },
+  {
+   "company": "MongoDB",
    "title": "Technical Services Engineer (Weekend working)",
    "location": "Bengaluru",
    "url": "https://www.mongodb.com/careers/job/?gh_jid=8205430",
@@ -2394,8 +2394,8 @@
   {
    "company": "Databricks",
    "title": "Deployment Strategist",
-   "location": "India",
-   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8630011002",
+   "location": "Remote - India",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8637736002",
    "years": 7,
    "level": "Experienced",
    "category": "Other",
@@ -2404,8 +2404,8 @@
   {
    "company": "Databricks",
    "title": "Deployment Strategist",
-   "location": "Remote - India",
-   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8637736002",
+   "location": "India",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8630011002",
    "years": 7,
    "level": "Experienced",
    "category": "Other",
@@ -2604,9 +2604,9 @@
   {
    "company": "Stripe",
    "title": "SDC Recruiter",
-   "location": "Bengaluru",
-   "url": "https://stripe.com/jobs/search?gh_jid=8237526",
-   "years": 8,
+   "location": "Bangalore",
+   "url": "https://stripe.com/jobs/search?gh_jid=8288879",
+   "years": 4,
    "level": "Experienced",
    "category": "HR",
    "city": "Bengaluru"
@@ -2614,9 +2614,9 @@
   {
    "company": "Stripe",
    "title": "SDC Recruiter",
-   "location": "Bangalore",
-   "url": "https://stripe.com/jobs/search?gh_jid=8288879",
-   "years": 4,
+   "location": "Bengaluru",
+   "url": "https://stripe.com/jobs/search?gh_jid=8237526",
+   "years": 8,
    "level": "Experienced",
    "category": "HR",
    "city": "Bengaluru"
