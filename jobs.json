@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:45:11.285742+00:00",
+ "updated": "2027-01-02T13:00:52.496147+00:00",
  "jobs": [
   {
    "company": "Rubrik",
@@ -1274,9 +1274,9 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
-   "years": 5,
+   "location": "Bangalore, IND; Mohali, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
+   "years": 6,
    "level": "Experienced",
    "category": "Other",
    "city": "Bengaluru"
@@ -1284,9 +1284,9 @@
   {
    "company": "Zscaler",
    "title": "Professional Services Consultant",
-   "location": "Bangalore, IND; Mohali, IND",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307244007",
-   "years": 6,
+   "location": "Bangalore, IND",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5307240007",
+   "years": 5,
    "level": "Experienced",
    "category": "Other",
    "city": "Bengaluru"
